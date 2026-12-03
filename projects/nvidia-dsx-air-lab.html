@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A work-in-progress leaf-spine Ethernet lab design for NVIDIA DSX Air, including BGP, VLAN, and ECMP validation planning.">
+  <title>Leaf-Spine Ethernet Lab for NVIDIA DSX Air | Hicham</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Hicham<span class="wordmark-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="https://github.com/Cham75">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell project-page">
+    <a class="back-link" href="../index.html#networking">All projects</a>
+    <article>
+      <header class="project-intro">
+        <p class="category">Data Center Networking</p>
+        <h1>Leaf-Spine Ethernet Lab for NVIDIA DSX Air</h1>
+        <p class="lead">A four-switch lab designed to test how traffic between Linux hosts reroutes after an uplink failure.</p>
+        <p class="status">Work in progress</p>
+      </header>
+
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Topology, addressing, and validation planning</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd><span class="placeholder">[Start month and year]</span> – Present</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>NVIDIA DSX Air, BGP, VLANs, ECMP</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd class="placeholder">[Code or demo]</dd>
+        </div>
+      </dl>
+
+      <figure class="project-figure">
+        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
+        <figcaption>Planned NVIDIA DSX Air topology with two leaves, two spines, and two Linux hosts.</figcaption>
+      </figure>
+
+      <section class="detail-section">
+        <h2>The problem</h2>
+        <div class="detail-copy">
+          <p>I wanted a small lab where I could observe whether two Linux hosts stayed connected when an uplink between a leaf and a spine went down.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>What I built</h2>
+        <div class="detail-copy">
+          <p>I designed a leaf-spine Ethernet topology for NVIDIA DSX Air with two leaf switches, two spines, and two Linux hosts. I defined the IP addressing and BGP autonomous system plan for all four switches.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Key decisions</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Test normal operation first.</strong> Verify VLAN connectivity and check for equal-cost paths with both uplinks available.</li>
+            <li><strong>Change one link at a time.</strong> Disable one uplink and check that traffic reaches the destination over the remaining path.</li>
+            <li><strong>Keep the fabric comparison focused.</strong> Scope the RoCE and InfiniBand comparison to traffic between GPU servers.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Results</h2>
+        <div class="detail-copy">
+          <p>The topology, addressing plan, and test cases are defined. The next step is to run the connectivity and failover tests in the lab.</p>
+          <p class="placeholder">[Add the observed VLAN connectivity and uplink failover results.]</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

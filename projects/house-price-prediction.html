@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A housing price regression notebook using feature engineering and an XGBoost regressor.">
+  <title>House Price Prediction | Hicham</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Hicham<span class="wordmark-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="https://github.com/Cham75">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell project-page">
+    <a class="back-link" href="../index.html#ml">All projects</a>
+    <article>
+      <header class="project-intro">
+        <p class="category">Machine Learning</p>
+        <h1>House Price Prediction</h1>
+        <p class="lead">A regression notebook that uses housing characteristics to estimate sale prices on the Kaggle House Prices dataset.</p>
+      </header>
+
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Data preparation and regression modeling</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd class="placeholder">[Month Year – Month Year]</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Python, pandas, scikit-learn, XGBoost</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href="https://github.com/Cham75/House-prices-ML">Code</a></dd>
+        </div>
+      </dl>
+
+      <figure class="project-figure">
+        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
+        <figcaption>[Caption explaining the feature pipeline or feature-importance chart.]</figcaption>
+      </figure>
+
+      <section class="detail-section">
+        <h2>The problem</h2>
+        <div class="detail-copy">
+          <p>Estimate the sale price of a home from a table of property characteristics with a mix of numeric, categorical, and missing values.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>What I built</h2>
+        <div class="detail-copy">
+          <p>I built a notebook that cleans and transforms the property records, trains an XGBoost regressor, and estimates prices on the competition test data.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Key decisions</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Screen features by correlation with sale price.</strong> The notebook uses the strength of the observed relationship to select model inputs.</li>
+            <li><strong>Inspect feature importance.</strong> After training, I checked which inputs the model relied on most.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Results</h2>
+        <div class="detail-copy">
+          <dl class="result-metrics">
+            <div>
+              <dt>$32,285</dt>
+              <dd>XGBoost root mean squared error (RMSE) on the notebook’s 30% evaluation split</dd>
+            </div>
+          </dl>
+          <p>Feature selection ran before the split, so it used sale prices from the evaluation rows.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

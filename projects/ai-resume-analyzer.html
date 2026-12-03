@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A résumé feedback app that combines Azure document processing with role-specific Gemini analysis.">
+  <title>AI Resume Analyzer | Hicham</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Hicham<span class="wordmark-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="https://github.com/Cham75">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell project-page">
+    <a class="back-link" href="../index.html#ai-cloud">All projects</a>
+    <article>
+      <header class="project-intro">
+        <p class="category">Agentic AI &amp; Cloud Engineering</p>
+        <h1>AI Resume Analyzer</h1>
+        <p class="lead">A web app that reads a PDF résumé and returns strengths, missing keywords, and specific suggestions for a chosen role.</p>
+      </header>
+
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>React interface and Python analysis API</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd class="placeholder">[Month Year – Month Year]</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Azure Static Web Apps, Azure Functions, Gemini</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href="https://github.com/Cham75/ai-resume-analyzer">Code</a></dd>
+        </div>
+      </dl>
+
+      <figure class="project-figure">
+        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
+        <figcaption>[Caption showing how a PDF becomes role-specific feedback.]</figcaption>
+      </figure>
+
+      <section class="detail-section">
+        <h2>The problem</h2>
+        <div class="detail-copy">
+          <p>Candidates adapting a résumé to a new role need to see which parts of their experience already fit and which parts could use more detail.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>What I built</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Upload.</strong> The React interface takes a PDF and a target role and sends them to a Python Azure Function.</li>
+            <li><strong>Document processing.</strong> The function stores the PDF in Azure Blob Storage and extracts text with Azure AI Document Intelligence.</li>
+            <li><strong>Role-specific feedback.</strong> Gemini receives the extracted text and target role, then returns structured feedback for the interface to display.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Key decisions</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Use the target role as an input.</strong> The same résumé can receive different feedback depending on the role the candidate wants.</li>
+            <li><strong>Request structured JSON.</strong> Explicit fields let the interface place the summary, strengths, gaps, and suggestions in consistent sections.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Results</h2>
+        <div class="detail-copy">
+          <p>The prototype takes a candidate from PDF upload to a set of role-specific suggestions in a single workflow.</p>
+          <p class="placeholder">[Add an evaluation result or feedback from a test user.]</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

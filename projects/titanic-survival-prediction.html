@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Titanic survival classification notebook exploring passenger features and comparing classifiers.">
+  <title>Titanic Survival Prediction | Hicham</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Hicham<span class="wordmark-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html">Projects</a>
+        <a href="https://github.com/Cham75">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell project-page">
+    <a class="back-link" href="../index.html#ml">All projects</a>
+    <article>
+      <header class="project-intro">
+        <p class="category">Machine Learning</p>
+        <h1>Titanic Survival Prediction</h1>
+        <p class="lead">A classification notebook that explores which passenger features help predict survival on the Kaggle Titanic dataset.</p>
+      </header>
+
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Exploratory analysis and classification</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd class="placeholder">[Month Year – Month Year]</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Python, pandas, scikit-learn</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href="https://github.com/Cham75/Titanic-ML">Code</a></dd>
+        </div>
+      </dl>
+
+      <figure class="project-figure">
+        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
+        <figcaption>[Caption explaining the passenger features or model comparison shown.]</figcaption>
+      </figure>
+
+      <section class="detail-section">
+        <h2>The problem</h2>
+        <div class="detail-copy">
+          <p>Predict whether a passenger survived from passenger records, including details such as age, ticket class, and family members aboard.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>What I built</h2>
+        <div class="detail-copy">
+          <p>I built a notebook to explore survival patterns, engineer features from passenger records, and fit classifiers including logistic regression, a decision tree, and a random forest.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Key decisions</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Extract titles from names.</strong> Reduce full names to a categorical feature and group uncommon titles.</li>
+            <li><strong>Identify people traveling alone.</strong> Combine sibling, spouse, parent, and child counts into a feature that flags solo passengers.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Results</h2>
+        <div class="detail-copy">
+          <dl class="result-metrics">
+            <div>
+              <dt>80.36%</dt>
+              <dd>Logistic regression training accuracy</dd>
+            </div>
+            <div>
+              <dt>86.76%</dt>
+              <dd>Decision tree and random forest training accuracy</dd>
+            </div>
+          </dl>
+          <p>The notebook also prepares predictions for the separate competition test file.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
