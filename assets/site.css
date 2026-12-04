@@ -537,35 +537,6 @@ main.shell {
   margin-top: .65rem;
 }
 
-.result-metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: .75rem;
-}
-
-.result-metrics > div {
-  padding: .65rem .85rem;
-  border: 1px solid var(--rule);
-  border-radius: .4rem;
-  background: var(--surface);
-}
-
-.result-metrics dt {
-  color: var(--blue-dark);
-  font-size: 1.5rem;
-  font-weight: 680;
-  line-height: 1.25;
-}
-
-.result-metrics dd {
-  margin-top: .2rem;
-  font-size: .875rem;
-}
-
-.result-metrics + p {
-  margin-top: .65rem;
-}
-
 @media (max-width: 54rem) {
   .project-group,
   .detail-section {

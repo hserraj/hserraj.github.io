@@ -62,7 +62,11 @@
       <section class="detail-section">
         <h2>What I built</h2>
         <div class="detail-copy">
-          <p>I transformed property records, screened predictors by their correlation with sale price, and trained an XGBoost regressor on the resulting feature set.</p>
+          <ul>
+            <li><strong>Property data preparation.</strong> I cleaned property attributes, encoded absent amenities, and transformed categorical values for modeling.</li>
+            <li><strong>Correlation screening.</strong> I selected predictors with an absolute correlation to sale price above 0.5.</li>
+            <li><strong>Valuation and interpretation.</strong> I trained an XGBoost regressor and ranked the retained features by their importance to the fitted model.</li>
+          </ul>
         </div>
       </section>
 
@@ -70,9 +74,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Preserve meaningful absence.</strong> Encode missing amenity values such as alley access to represent absence where the dataset defines it that way.</li>
-            <li><strong>Reduce the input space.</strong> Use a correlation threshold to select 10 predictors from the 79 original property features.</li>
-            <li><strong>Inspect model behavior.</strong> Rank the selected predictors using XGBoost feature importance.</li>
+            <li><strong>Preserve meaningful absence.</strong> Where the data defines a blank as no alley access, encode that property characteristic explicitly.</li>
+            <li><strong>Keep feature selection interpretable.</strong> A correlation screen is easy to inspect. It can discard predictors whose value comes from interactions with other features.</li>
+            <li><strong>Inspect concentration of importance.</strong> Check whether the fitted model depends heavily on one input before interpreting the rest of the feature ranking.</li>
           </ul>
         </div>
       </section>
@@ -80,17 +84,11 @@
       <section class="detail-section">
         <h2>Results</h2>
         <div class="detail-copy">
-          <dl class="result-metrics">
-            <div>
-              <dt>10 of 79</dt>
-              <dd>Predictors selected, an 87% reduction in input features</dd>
-            </div>
-            <div>
-              <dt>63.5%</dt>
-              <dd>Relative importance assigned to overall property quality</dd>
-            </div>
-          </dl>
-          <p>The initial $32,285 RMSE on 438 evaluation rows is exploratory because feature selection used their sale prices before the split. Fitting selection within each training fold would prevent that leakage.</p>
+          <ul>
+            <li><strong>10 of 79 predictors.</strong> The fitted model used 87% fewer inputs than the original property dataset.</li>
+            <li><strong>63.5% relative importance.</strong> Overall property quality was the dominant predictor in the fitted model.</li>
+            <li><strong>$32,285 exploratory RMSE.</strong> Feature selection used sale prices from the 438 evaluation rows before the split. Fitting selection within each training fold would prevent that leakage.</li>
+          </ul>
         </div>
       </section>
     </article>

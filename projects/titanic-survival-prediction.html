@@ -62,7 +62,11 @@
       <section class="detail-section">
         <h2>What I built</h2>
         <div class="detail-copy">
-          <p>I built an exploratory workflow for data analysis, missing-value imputation, feature engineering, and comparison of nine supervised classifiers.</p>
+          <ul>
+            <li><strong>Exploratory analysis.</strong> I examined survival by ticket class and recorded sex and estimated missing ages within those groups.</li>
+            <li><strong>Passenger features.</strong> I extracted titles from names, identified solo travelers from family counts, and built an age–class interaction.</li>
+            <li><strong>Classifier comparison.</strong> I trained linear models, nearest neighbors, decision trees, and ensembles on the same feature set.</li>
+          </ul>
         </div>
       </section>
 
@@ -70,9 +74,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Impute age by group.</strong> Estimate missing ages using passenger sex and ticket class.</li>
-            <li><strong>Engineer passenger features.</strong> Extract titles, flag solo travelers, and add an age–class interaction.</li>
-            <li><strong>Vary model complexity.</strong> Compare linear classifiers, nearest neighbors, decision trees, and ensembles on the same inputs.</li>
+            <li><strong>Use group-aware imputation.</strong> Estimating age within passenger groups preserves differences in their observed age distributions.</li>
+            <li><strong>Make feature interactions explicit.</strong> Combining age bands with ticket class lets simple classifiers use the two attributes together.</li>
+            <li><strong>Control the inputs during comparison.</strong> Reuse the same features across classifiers so their training-fit differences can be compared on a common basis.</li>
           </ul>
         </div>
       </section>
@@ -80,21 +84,11 @@
       <section class="detail-section">
         <h2>Results</h2>
         <div class="detail-copy">
-          <dl class="result-metrics">
-            <div>
-              <dt>9</dt>
-              <dd>Classifiers compared on training fit</dd>
-            </div>
-            <div>
-              <dt>8</dt>
-              <dd>Model inputs after feature engineering</dd>
-            </div>
-            <div>
-              <dt>418</dt>
-              <dd>Separate competition records with predictions</dd>
-            </div>
-          </dl>
-          <p>The notebook compares training fit. Stratified cross-validation would provide an estimate of generalization performance.</p>
+          <ul>
+            <li><strong>Nine classifiers, eight inputs.</strong> The notebook compares training fit across nine algorithms using the same eight model features.</li>
+            <li><strong>418 competition predictions.</strong> The workflow generates survival predictions for the separate Kaggle test set.</li>
+            <li><strong>Evaluation scope.</strong> The scores describe training fit. Stratified cross-validation would estimate generalization performance.</li>
+          </ul>
         </div>
       </section>
     </article>
