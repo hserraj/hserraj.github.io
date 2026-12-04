@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --page: #fff;
-  --surface: #f5f8fc;
+  --page: #faf6ef;
+  --surface: #f3ece1;
   --ink: #17243b;
   --muted: #46556c;
-  --rule: #dce5ef;
+  --rule: #dfd4c5;
   --blue: #1854ae;
   --blue-dark: #133f82;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -144,19 +144,31 @@ main.shell {
   margin-top: .75rem;
 }
 
+.certifications {
+  margin-top: 1.4rem;
+}
+
+.certifications h2 {
+  font-size: 1rem;
+}
+
 .certification-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem .95rem;
-  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: .85rem 1.25rem;
+  margin-top: .65rem;
   padding: 0;
   list-style: none;
 }
 
 .certification-list li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
   color: var(--ink);
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 650;
+  line-height: 1.4;
 }
 
 .overview-heading {
@@ -263,7 +275,7 @@ main.shell {
   gap: .55rem;
 }
 
-.project-mark {
+.platform-mark {
   display: grid;
   width: 2rem;
   height: 2rem;
@@ -273,7 +285,7 @@ main.shell {
   border-radius: .3rem;
 }
 
-.project-mark img {
+.platform-mark img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -294,7 +306,7 @@ main.shell {
 
 .nvidia-mark {
   border: 1px solid var(--rule);
-  background: var(--page);
+  background: #fff;
 }
 
 .nvidia-mark img {
@@ -328,12 +340,6 @@ main.shell {
   color: var(--blue-dark);
   font-size: .875rem;
   font-weight: 700;
-}
-
-.certification-list > li + li::before {
-  content: "·";
-  margin-inline-end: .65rem;
-  color: var(--muted);
 }
 
 .project-action {
@@ -548,11 +554,7 @@ main.shell {
   }
 
   .certification-list {
-    flex-direction: column;
-  }
-
-  .certification-list > li + li::before {
-    content: none;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ml-grid {
