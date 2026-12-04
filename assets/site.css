@@ -471,6 +471,18 @@ main.shell {
   height: auto;
 }
 
+.diagram-crop {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+
+.diagram-crop > img {
+  margin-block-start: calc(0% - var(--diagram-top-crop));
+  border: 0;
+  border-radius: 0;
+}
+
 .architecture-figure img {
   width: min(100%, 37rem);
   padding: .65rem;

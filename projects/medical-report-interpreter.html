@@ -25,13 +25,13 @@
       <header class="project-intro">
         <p class="category">Agentic AI &amp; Cloud Engineering</p>
         <h1>Medical Report Interpreter</h1>
-        <p class="lead">An AWS-native prototype that turns medical reports into cited, plain-language summaries through an authenticated, resumable LangGraph workflow.</p>
+        <p class="lead">An event-driven, serverless AI application combining stateful agentic orchestration, asynchronous document processing, and evidence-grounded report generation on AWS.</p>
       </header>
 
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd>Architecture and end-to-end implementation</dd>
+          <dd>Solution Architecture &amp; End-to-End Implementation</dd>
         </div>
         <div>
           <dt>Timeline</dt>
@@ -39,25 +39,27 @@
         </div>
         <div>
           <dt>Stack</dt>
-          <dd>Python, FastAPI, LangGraph, AWS Lambda, SQS, DynamoDB, Amazon Bedrock</dd>
+          <dd>Python, React, FastAPI, LangGraph, AWS Lambda, SQS, DynamoDB, Amazon Bedrock</dd>
         </div>
         <div>
           <dt>Links</dt>
-          <dd><a href="../assets/medical-report-architecture.png">AWS diagram</a> · <a href="../assets/medical-report-langgraph-worker.png">Worker diagram</a></dd>
+          <dd><a href="#architecture">AWS architecture</a> · <a href="#langgraph-worker">LangGraph worker</a></dd>
         </div>
       </dl>
 
       <section class="project-visual" id="architecture">
         <h2>Architecture</h2>
         <figure class="project-figure technical-figure">
-          <img src="../assets/medical-report-architecture.png" width="2077" height="1009" alt="AWS architecture showing CloudFront, JWT-protected API access, direct S3 uploads, FastAPI and LangGraph Lambda containers connected by SQS, and integrations with DynamoDB, Textract, Bedrock, and MedlinePlus.">
-          <figcaption>FastAPI handles access and job submission. A separate worker runs the analysis and resumes when OCR completes. <a href="../assets/medical-report-architecture.png">View full size</a></figcaption>
+          <img src="../assets/medical-report-architecture.png" width="2077" height="907" alt="AWS architecture showing CloudFront, JWT-protected API access, direct S3 uploads, FastAPI and LangGraph Lambda containers connected by SQS, and integrations with DynamoDB, Textract, Bedrock, and MedlinePlus.">
+          <figcaption>Decoupled API and AI processing layers, with event-driven execution, independent scaling, and persistent workflow state. <a href="../assets/medical-report-architecture.png">View full size</a></figcaption>
         </figure>
         <details class="diagram-details">
-          <summary>LangGraph worker diagram</summary>
+          <summary id="langgraph-worker">LangGraph worker diagram</summary>
           <figure class="project-figure technical-figure">
-            <img src="../assets/medical-report-langgraph-worker.png" width="2815" height="1470" loading="lazy" alt="LangGraph worker with a checkpointed tool loop, report generation, schema and citation validation, one revision for invalid output, and separate complete and failed outcomes.">
-            <figcaption>The worker checkpoints the tool loop, validates the report, and allows one revision before marking an invalid run as failed. <a href="../assets/medical-report-langgraph-worker.png">View full size</a></figcaption>
+            <div class="diagram-crop" style="--diagram-top-crop: 4.26%">
+              <img src="../diagrams/medical-report-interpreter/langgraph-worker.png" width="2815" height="1470" loading="lazy" alt="LangGraph worker with a DynamoDB checkpointer, a bounded tool loop, report validation, one revision, and complete and failed outcomes.">
+            </div>
+            <figcaption>Stateful agent orchestration with dynamic tool selection, checkpointing, bounded execution, and deterministic output validation. <a href="../diagrams/medical-report-interpreter/langgraph-worker.png">Open original PNG</a></figcaption>
           </figure>
         </details>
       </section>
@@ -65,7 +67,7 @@
       <section class="detail-section">
         <h2>The problem</h2>
         <div class="detail-copy">
-          <p>Medical reports arrive in different formats and can be hard to interpret. I wanted to produce a readable summary whose findings could be traced back to the source report.</p>
+          <p>Build a reliable AI system capable of processing heterogeneous medical documents, handling long-running asynchronous operations, and generating traceable outputs while controlling inference costs and protecting sensitive data.</p>
         </div>
       </section>
 
@@ -73,9 +75,9 @@
         <h2>What I built</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Authenticated intake.</strong> API Gateway validates Cognito JWTs. FastAPI checks report ownership, issues presigned S3 uploads, and queues analysis jobs in SQS.</li>
-            <li><strong>Resumable processing.</strong> A LangGraph worker checkpoints state in DynamoDB and resumes the same analysis when Textract signals OCR completion.</li>
-            <li><strong>Evidence-grounded output.</strong> The worker reads the selected reports, can retrieve context from MedlinePlus, and uses Bedrock to generate cited JSON.</li>
+            <li><strong>Distributed execution.</strong> Independently scalable FastAPI and LangGraph Lambda containers, decoupled through SQS with persistent DynamoDB checkpoints.</li>
+            <li><strong>Controlled agent autonomy.</strong> Dynamic tool selection through Bedrock, constrained by tool-call budgets, retry limits, and deterministic output validation.</li>
+            <li><strong>Security by design.</strong> JWT authentication, resource-level authorization, presigned S3 uploads, and restricted exposure of sensitive data to external tools.</li>
           </ul>
         </div>
       </section>
@@ -84,8 +86,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Separate the API from the worker.</strong> The API can return an analysis ID while OCR and inference run in the background. Checkpoints let the worker resume without restarting the run.</li>
-            <li><strong>Set clear boundaries for the agent.</strong> Tool allowlists and a call budget constrain the model. External lookups receive generic topics, and a deterministic step checks schema, citations, and values before saving.</li>
+            <li><strong>Lambda over persistent containers.</strong> Pay-per-use compute and reduced operational overhead for intermittent workloads, accepting cold starts and execution time constraints.</li>
+            <li><strong>Asynchronous over synchronous processing.</strong> Non-blocking APIs and event-driven OCR completion, at the cost of eventual consistency and additional state management.</li>
+            <li><strong>Bounded agent over a fixed pipeline.</strong> Adaptive tool selection across document types, accepting variable inference latency and cost while enforcing execution budgets and validation boundaries.</li>
           </ul>
         </div>
       </section>
@@ -93,7 +96,11 @@
       <section class="detail-section">
         <h2>Results</h2>
         <div class="detail-copy">
-          <p>The prototype accepts PDFs, images, and plain text in one workflow. Users can track analysis status and reopen saved summaries with citations to the source material.</p>
+          <ul>
+            <li><strong>Two independently scalable compute layers.</strong> API traffic and AI workloads scale separately with zero dedicated always-on application compute.</li>
+            <li><strong>Three input formats.</strong> PDFs, images, and plain text go through one workflow.</li>
+            <li><strong>Resumable execution.</strong> Checkpoints avoid restarting completed work, and a one-revision limit bounds report regeneration.</li>
+          </ul>
         </div>
       </section>
     </article>

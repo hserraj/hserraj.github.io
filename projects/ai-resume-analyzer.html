@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A résumé feedback app that combines Azure document processing with role-specific Gemini analysis.">
+  <meta name="description" content="An Azure and LangGraph case study in document extraction, durable agent execution, and evidence-linked résumé assessment.">
   <title>AI Resume Analyzer | Hicham</title>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -25,36 +25,49 @@
       <header class="project-intro">
         <p class="category">Agentic AI &amp; Cloud Engineering</p>
         <h1>AI Resume Analyzer</h1>
-        <p class="lead">A web app that reads a PDF résumé and returns strengths, missing keywords, and specific suggestions for a chosen role.</p>
+        <p class="lead">A cloud-native GenAI application combining containerized agentic orchestration, intelligent document extraction, and evidence-based résumé assessment on Azure.</p>
       </header>
 
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd>React interface and Python analysis API</dd>
+          <dd>Solution Architecture &amp; End-to-End Implementation</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>2026</dd>
         </div>
         <div>
           <dt>Stack</dt>
-          <dd>Azure Static Web Apps, Azure Functions, Gemini</dd>
+          <dd>Python, React, FastAPI, LangGraph, Azure Container Apps, Service Bus, PostgreSQL, Azure OpenAI</dd>
         </div>
         <div>
           <dt>Links</dt>
-          <dd><a href="https://github.com/Cham75/ai-resume-analyzer">Code</a></dd>
+          <dd><a href="#architecture">Azure architecture</a> · <a href="#langgraph-worker">LangGraph worker</a></dd>
         </div>
       </dl>
 
       <section class="project-visual" id="architecture">
         <h2>Architecture</h2>
-        <figure class="project-figure architecture-figure">
-          <img src="../assets/azure-resume-workflow.svg" width="420" height="256" alt="React sends the PDF and target role to an Azure Function. It stores the PDF in Blob Storage and extracts text with Document Intelligence before Gemini returns JSON feedback.">
-          <figcaption>The Python API coordinates file storage, PDF text extraction, and role-specific feedback.</figcaption>
+        <figure class="project-figure technical-figure">
+          <img src="../assets/ai-resume-analyzer-architecture.png" width="2077" height="907" alt="Azure architecture showing Static Web Apps, Entra External ID, API Management, a FastAPI container and a LangGraph job decoupled by Service Bus, and integrations with Blob Storage, PostgreSQL, Document Intelligence, and Azure OpenAI.">
+          <figcaption>Event-driven architecture with independently scalable application and AI workloads, identity-based access, and durable execution state. <a href="../assets/ai-resume-analyzer-architecture.png">View full size</a></figcaption>
         </figure>
+        <details class="diagram-details">
+          <summary id="langgraph-worker">LangGraph worker diagram</summary>
+          <figure class="project-figure technical-figure">
+            <div class="diagram-crop" style="--diagram-top-crop: 3.43%">
+              <img src="../diagrams/ai-resume-analyzer/langgraph-worker.png" width="1750" height="958" loading="lazy" alt="LangGraph worker with a PostgreSQL checkpointer, a bounded loop for reading résumé sections and job requirements, evidence validation, one revision, and complete and failed outcomes.">
+            </div>
+            <figcaption>Stateful agent orchestration with context-aware tool selection, restricted tool access, and structured report validation. <a href="../diagrams/ai-resume-analyzer/langgraph-worker.png">Open original PNG</a></figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section">
         <h2>The problem</h2>
         <div class="detail-copy">
-          <p>Candidates adapting a résumé to a new role need to see which parts of their experience already fit and which parts could use more detail.</p>
+          <p>Design a reliable AI system capable of assessing professional experience against job requirements, identifying competency gaps, and generating actionable recommendations without fabricating information.</p>
         </div>
       </section>
 
@@ -62,9 +75,9 @@
         <h2>What I built</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Upload.</strong> The React interface takes a PDF and a target role and sends them to a Python Azure Function.</li>
-            <li><strong>Document processing.</strong> The function stores the PDF in Azure Blob Storage and extracts text with Azure AI Document Intelligence.</li>
-            <li><strong>Role-specific feedback.</strong> Gemini receives the extracted text and target role, then returns structured feedback for the interface to display.</li>
+            <li><strong>Cloud-native execution.</strong> Containerized FastAPI and LangGraph workloads decoupled through Azure Service Bus, with persistent PostgreSQL checkpoints.</li>
+            <li><strong>Evidence-grounded reasoning.</strong> Dynamic retrieval of résumé sections and job requirements, with traceable findings and bounded agent execution.</li>
+            <li><strong>Intelligent document processing.</strong> Native text extraction and Azure AI Document Intelligence for complex document layouts and scanned résumés.</li>
           </ul>
         </div>
       </section>
@@ -73,25 +86,21 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Use the target role as an input.</strong> The same résumé can receive different feedback depending on the role the candidate wants.</li>
-            <li><strong>Extract document text before analysis.</strong> Azure AI Document Intelligence handles PDF layout, so the feedback prompt receives text and the target role.</li>
-            <li><strong>Request structured JSON.</strong> Explicit fields let the interface place the summary, strengths, gaps, and suggestions in consistent sections.</li>
-            <li><strong>Carry identity through the API.</strong> The prototype reads the signed-in user identifier from Azure Static Web Apps when available and supports anonymous requests.</li>
+            <li><strong>Container Apps over Functions.</strong> Greater runtime control and flexibility for iterative AI workloads, accepting additional container lifecycle management.</li>
+            <li><strong>PostgreSQL over dedicated NoSQL storage.</strong> Unified application persistence and graph checkpointing, trading fully serverless storage for architectural simplicity.</li>
+            <li><strong>Section-based retrieval over vector search.</strong> Leveraging document structure to reduce retrieval overhead and infrastructure complexity, accepting more limited retrieval capabilities across large document collections.</li>
           </ul>
-        </div>
-      </section>
-
-      <section class="detail-section">
-        <h2>Design direction</h2>
-        <div class="detail-copy">
-          <p>The LangGraph workflow design separates extraction, LLM analysis, and response validation into independently testable nodes. The signed-in flow would require authentication before uploads and scope stored files to each user.</p>
         </div>
       </section>
 
       <section class="detail-section">
         <h2>Results</h2>
         <div class="detail-copy">
-          <p>The prototype takes a candidate from PDF upload to a role-specific summary, strengths, gaps, missing keywords, and revision suggestions.</p>
+          <ul>
+            <li><strong>Two analysis modes.</strong> Standalone résumé assessment and targeted job alignment.</li>
+            <li><strong>Two scoped agent tools.</strong> Section-based retrieval links findings to evidence with zero dedicated search infrastructure.</li>
+            <li><strong>Checkpoint-based recovery.</strong> Interrupted runs resume from persisted PostgreSQL state.</li>
+          </ul>
         </div>
       </section>
     </article>
