@@ -140,8 +140,7 @@ main.shell {
   color: var(--ink);
 }
 
-.intro-profile > p + p,
-.intro-profile > .keyword-list {
+.intro-profile > p + p {
   margin-top: .75rem;
 }
 
@@ -199,6 +198,29 @@ main.shell {
   padding-block: 1.45rem;
   color: var(--ink);
   text-decoration: none;
+}
+
+.project-list .project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9rem, 17vw, 13rem);
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.project-media-placeholder {
+  display: grid;
+  width: 100%;
+  max-width: 13rem;
+  min-height: 5rem;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  padding: .5rem;
+  border: 1px dashed var(--rule);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .875rem;
+  text-align: center;
 }
 
 .project-row h4 {
@@ -286,11 +308,18 @@ main.shell {
   text-wrap: pretty;
 }
 
+.project-copy > .keywords-label {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
 .keyword-list {
   display: flex;
   flex-wrap: wrap;
   gap: .18rem 1rem;
-  margin-top: .65rem;
+  margin-top: .18rem;
   padding: 0;
   list-style: none;
 }
@@ -513,6 +542,11 @@ main.shell {
 }
 
 @media (max-width: 40rem) {
+  .project-list .project-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
   .certification-list {
     flex-direction: column;
   }
