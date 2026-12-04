@@ -57,19 +57,19 @@
                   <span class="platform-mark aws-mark"><img src="assets/aws-mark.svg" alt=""></span>
                   <span>Medical Report Interpreter</span>
                 </h4>
-                <p>An AWS API ingress layer routes requests into a LangGraph workflow that coordinates OCR, retrieval, and LLM inference. Cognito handles user identity, and IAM scopes service permissions.</p>
+                <p>A JWT-protected FastAPI service queues document analysis. A checkpointed LangGraph worker resumes after OCR and validates cited JSON before saving the report.</p>
                 <p class="keywords-label" id="medical-keywords">Keywords</p>
                 <ul class="keyword-list" aria-labelledby="medical-keywords">
                   <li>LangGraph orchestration</li>
                   <li>RAG</li>
-                  <li>API ingress</li>
-                  <li>OCR pipeline</li>
-                  <li>User authentication</li>
-                  <li>Least-privilege IAM</li>
+                  <li>Event-driven architecture</li>
+                  <li>Durable checkpointing</li>
+                  <li>JWT authorization</li>
+                  <li>Structured output validation</li>
                 </ul>
                 <span class="project-action" aria-hidden="true">Explore architecture →</span>
               </div>
-              <span class="project-media-placeholder" aria-hidden="true">App screenshot or diagram</span>
+              <img class="project-media-preview" src="assets/medical-report-architecture.png" width="2077" height="1009" alt="">
             </a>
           </li>
           <li>

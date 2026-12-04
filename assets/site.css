@@ -235,6 +235,15 @@ main.shell {
   text-align: center;
 }
 
+.project-media-preview {
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+}
+
 .project-row h4 {
   font-size: clamp(1.13rem, 2.4vw, 1.35rem);
   font-weight: 690;
@@ -434,6 +443,20 @@ main.shell {
 
 .project-visual .project-figure {
   margin-block: .65rem 0;
+}
+
+.technical-figure img {
+  width: 100%;
+}
+
+.diagram-details {
+  margin-top: 1rem;
+}
+
+.diagram-details summary {
+  color: var(--blue-dark);
+  font-weight: 650;
+  cursor: pointer;
 }
 
 .project-figure img,
