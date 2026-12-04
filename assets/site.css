@@ -7,7 +7,6 @@
   --rule: #dce5ef;
   --blue: #1854ae;
   --blue-dark: #133f82;
-  --blue-wash: #eef4ff;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -130,12 +129,7 @@ main.shell {
 }
 
 .intro-profile {
-  max-width: 53rem;
   margin-top: 1.15rem;
-  padding: clamp(.85rem, 2.5vw, 1.25rem);
-  border: 1px solid var(--rule);
-  border-radius: .4rem;
-  background: var(--surface);
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.6;
@@ -151,27 +145,19 @@ main.shell {
   margin-top: .75rem;
 }
 
-.intro-profile > .keyword-list > li {
-  background: var(--page);
-}
-
 .certification-list {
   display: flex;
   flex-wrap: wrap;
-  gap: .55rem;
+  gap: .25rem .95rem;
   margin-top: 1.15rem;
   padding: 0;
   list-style: none;
 }
 
 .certification-list li {
-  padding: .4rem .65rem;
-  border: 1px solid var(--rule);
-  border-radius: .3rem;
-  background: var(--surface);
-  color: var(--blue-dark);
+  color: var(--ink);
   font-size: .875rem;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .overview-heading {
@@ -225,7 +211,7 @@ main.shell {
 .ml-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
+  gap: 1.5rem;
   padding-block: 1.45rem;
 }
 
@@ -234,13 +220,15 @@ main.shell {
   height: 100%;
   flex-direction: column;
   gap: .75rem;
-  padding: .9rem;
-  border: 1px solid var(--rule);
-  border-radius: .4rem;
+  padding: 0;
 }
 
 .ml-grid .project-row h4 {
   font-size: 1.05rem;
+}
+
+.ml-grid .keyword-list {
+  display: grid;
 }
 
 .ml-grid .project-action {
@@ -292,7 +280,7 @@ main.shell {
 }
 
 .project-copy > p {
-  max-width: 39rem;
+  max-width: 48rem;
   margin-top: .35rem;
   color: var(--muted);
   text-wrap: pretty;
@@ -301,20 +289,22 @@ main.shell {
 .keyword-list {
   display: flex;
   flex-wrap: wrap;
-  gap: .35rem;
+  gap: .18rem 1rem;
   margin-top: .65rem;
   padding: 0;
   list-style: none;
 }
 
 .keyword-list > li {
-  padding: .12rem .45rem;
-  border: 1px solid var(--rule);
-  border-radius: .25rem;
-  background: var(--surface);
   color: var(--blue-dark);
   font-size: .875rem;
-  font-weight: 550;
+  font-weight: 700;
+}
+
+.certification-list > li + li::before {
+  content: "·";
+  margin-inline-end: .65rem;
+  color: var(--muted);
 }
 
 .project-action {
@@ -338,9 +328,6 @@ main.shell {
 .project-copy > .status,
 .status {
   display: inline-block;
-  padding: .12rem .5rem;
-  border-radius: .25rem;
-  background: var(--blue-wash);
   color: var(--blue-dark);
   font-size: .875rem;
   font-weight: 620;
@@ -526,9 +513,22 @@ main.shell {
 }
 
 @media (max-width: 40rem) {
+  .certification-list {
+    flex-direction: column;
+  }
+
+  .certification-list > li + li::before {
+    content: none;
+  }
+
   .ml-grid {
     grid-template-columns: minmax(0, 1fr);
     padding-block: 1rem;
+  }
+
+  .ml-grid > li + li {
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--rule);
   }
 }
 
