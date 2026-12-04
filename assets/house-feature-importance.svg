@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
+  <title>Top four XGBoost feature importances from the House Price Prediction notebook</title>
+  <g font-family="system-ui, sans-serif" font-size="19" fill="#17243b">
+    <text x="13" y="44">Overall quality</text>
+    <text x="13" y="91">Living area</text>
+    <text x="13" y="138">Full bathrooms</text>
+    <text x="13" y="185">Garage capacity</text>
+  </g>
+  <g>
+    <rect x="174" y="22" width="178" height="30" rx="4" fill="#1854ae"/>
+    <rect x="174" y="69" width="22" height="30" rx="4" fill="#83a4ce"/>
+    <rect x="174" y="116" width="19" height="30" rx="4" fill="#83a4ce"/>
+    <rect x="174" y="163" width="17" height="30" rx="4" fill="#83a4ce"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#17243b">
+    <text x="361" y="44">0.635</text>
+    <text x="205" y="91">0.078</text>
+    <text x="202" y="138">0.066</text>
+    <text x="200" y="185">0.062</text>
+  </g>
+</svg>

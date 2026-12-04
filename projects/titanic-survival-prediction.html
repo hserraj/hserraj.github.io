@@ -23,46 +23,46 @@
     <a class="back-link" href="../index.html#ml">All projects</a>
     <article>
       <header class="project-intro">
-        <p class="category">Machine Learning</p>
+        <p class="category">Applied Machine Learning</p>
         <h1>Titanic Survival Prediction</h1>
-        <p class="lead">A classification notebook that explores which passenger features help predict survival on the Kaggle Titanic dataset.</p>
+        <p class="lead">A comparative classification study using domain-driven features, contextual imputation, and models of varying complexity on the Kaggle Titanic dataset.</p>
       </header>
 
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd>Exploratory analysis and classification</dd>
+          <dd>Feature engineering and comparative model analysis</dd>
         </div>
         <div>
           <dt>Timeline</dt>
-          <dd class="placeholder">[Month Year – Month Year]</dd>
+          <dd>2024</dd>
         </div>
         <div>
           <dt>Stack</dt>
-          <dd>Python, pandas, scikit-learn</dd>
+          <dd>Python, pandas, NumPy, scikit-learn</dd>
         </div>
         <div>
           <dt>Links</dt>
-          <dd><a href="https://github.com/Cham75/Titanic-ML">Code</a></dd>
+          <dd><a href="https://github.com/Cham75/Titanic-ML/blob/main/Notebook.ipynb">Modeling notebook</a></dd>
         </div>
       </dl>
 
       <figure class="project-figure">
-        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
-        <figcaption>[Caption explaining the passenger features or model comparison shown.]</figcaption>
+        <img src="../assets/titanic-survival-by-class.svg" width="420" height="220" alt="Observed survival rates in the training data are 63.0% for first class, 47.3% for second class, and 24.2% for third class.">
+        <figcaption>Observed survival by ticket class in the training data.</figcaption>
       </figure>
 
       <section class="detail-section">
         <h2>The problem</h2>
         <div class="detail-copy">
-          <p>Predict whether a passenger survived from passenger records, including details such as age, ticket class, and family members aboard.</p>
+          <p>Predict survival from incomplete passenger records while exploring how age, ticket class, and family travel relate to the target.</p>
         </div>
       </section>
 
       <section class="detail-section">
         <h2>What I built</h2>
         <div class="detail-copy">
-          <p>I built a notebook to explore survival patterns, engineer features from passenger records, and fit classifiers including logistic regression, a decision tree, and a random forest.</p>
+          <p>I built an exploratory workflow for data analysis, missing-value imputation, feature engineering, and comparison of nine supervised classifiers.</p>
         </div>
       </section>
 
@@ -70,8 +70,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Extract titles from names.</strong> Reduce full names to a categorical feature and group uncommon titles.</li>
-            <li><strong>Identify people traveling alone.</strong> Combine sibling, spouse, parent, and child counts into a feature that flags solo passengers.</li>
+            <li><strong>Impute age by group.</strong> Estimate missing ages using passenger sex and ticket class.</li>
+            <li><strong>Engineer passenger features.</strong> Extract titles, flag solo travelers, and add an age–class interaction.</li>
+            <li><strong>Vary model complexity.</strong> Compare linear classifiers, nearest neighbors, decision trees, and ensembles on the same inputs.</li>
           </ul>
         </div>
       </section>
@@ -81,15 +82,19 @@
         <div class="detail-copy">
           <dl class="result-metrics">
             <div>
-              <dt>80.36%</dt>
-              <dd>Logistic regression training accuracy</dd>
+              <dt>9</dt>
+              <dd>Classifiers compared on training fit</dd>
             </div>
             <div>
-              <dt>86.76%</dt>
-              <dd>Decision tree and random forest training accuracy</dd>
+              <dt>8</dt>
+              <dd>Model inputs after feature engineering</dd>
+            </div>
+            <div>
+              <dt>418</dt>
+              <dd>Separate competition records with predictions</dd>
             </div>
           </dl>
-          <p>The notebook also prepares predictions for the separate competition test file.</p>
+          <p>The notebook compares training fit. Stratified cross-validation would provide an estimate of generalization performance.</p>
         </div>
       </section>
     </article>

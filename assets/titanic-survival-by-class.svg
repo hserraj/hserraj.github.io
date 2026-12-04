@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
+  <title>Observed Titanic survival rates in the training dataset by ticket class</title>
+  <path d="M23 174h374" stroke="#8ba3c4" stroke-width="1.5"/>
+  <g>
+    <rect x="58" y="48" width="64" height="126" rx="4" fill="#1854ae"/>
+    <rect x="178" y="79.4" width="64" height="94.6" rx="4" fill="#527fba"/>
+    <rect x="298" y="125.6" width="64" height="48.4" rx="4" fill="#8baad0"/>
+  </g>
+  <g fill="#17243b" font-family="system-ui, sans-serif" font-size="19" text-anchor="middle">
+    <text x="90" y="36">63.0%</text><text x="210" y="67">47.3%</text><text x="330" y="114">24.2%</text>
+    <text x="90" y="201">First</text><text x="210" y="201">Second</text><text x="330" y="201">Third</text>
+  </g>
+</svg>

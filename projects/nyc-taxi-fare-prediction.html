@@ -23,46 +23,46 @@
     <a class="back-link" href="../index.html#ml">All projects</a>
     <article>
       <header class="project-intro">
-        <p class="category">Machine Learning</p>
+        <p class="category">Applied Machine Learning</p>
         <h1>NYC Taxi Fare Prediction</h1>
-        <p class="lead">Estimated New York City taxi fares from trip records by engineering geographic and time features.</p>
+        <p class="lead">A geospatial regression study on one million raw NYC taxi trips, using distance and pickup-time features to estimate fares with XGBoost.</p>
       </header>
 
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd>Feature engineering and regression modeling</dd>
+          <dd>Data preparation, feature engineering, and predictive modeling</dd>
         </div>
         <div>
           <dt>Timeline</dt>
-          <dd class="placeholder">[Month Year – Month Year]</dd>
+          <dd>2024</dd>
         </div>
         <div>
           <dt>Stack</dt>
-          <dd>Python, pandas, scikit-learn, XGBoost</dd>
+          <dd>Python, NumPy, pandas, scikit-learn, XGBoost</dd>
         </div>
         <div>
           <dt>Links</dt>
-          <dd><a href="https://github.com/Cham75/NYC-taxi-fare-ML">Code</a></dd>
+          <dd><a href="https://github.com/Cham75/NYC-taxi-fare-ML">Code</a> · <a href="https://github.com/Cham75/NYC-taxi-fare-ML/blob/main/Notebook_Gradient_Boosting.ipynb">XGBoost notebook</a></dd>
         </div>
       </dl>
 
       <figure class="project-figure">
-        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
-        <figcaption>[Caption explaining the fare prediction pipeline or chart.]</figcaption>
+        <img src="../assets/taxi-fare-distance.png" width="568" height="453" alt="Notebook scatterplot of fare amounts by estimated trip distance, colored by passenger count.">
+        <figcaption>Observed fares by estimated trip distance in the XGBoost notebook.</figcaption>
       </figure>
 
       <section class="detail-section">
         <h2>The problem</h2>
         <div class="detail-copy">
-          <p>Predict the total fare from fields such as pickup and drop-off coordinates, pickup time, and passenger count.</p>
+          <p>Predict the fare from pickup and drop-off coordinates, pickup time, and passenger count, using records that include missing values and extreme distances.</p>
         </div>
       </section>
 
       <section class="detail-section">
         <h2>What I built</h2>
         <div class="detail-copy">
-          <p>I built two notebooks to estimate fares using linear regression and XGBoost. Both start with trip records and derive features for distance and pickup time.</p>
+          <p>I built a regression workflow for data filtering, feature engineering, model training, and batch prediction. I explored a linear baseline and a gradient-boosted tree model in separate notebooks.</p>
         </div>
       </section>
 
@@ -70,8 +70,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Estimate trip distance from coordinates.</strong> The haversine formula yields a distance feature from the pickup and drop-off points.</li>
-            <li><strong>Derive time features from pickup timestamps.</strong> Grouping pickup hours lets the model use time of day as an input.</li>
+            <li><strong>Encode the trip.</strong> Use haversine distance and pickup-time features to give the model geographic and temporal signals.</li>
+            <li><strong>Filter implausible records.</strong> Exclude incomplete trips, nonpositive fares, and estimated trips over 100 km.</li>
+            <li><strong>Explore nonlinear pricing.</strong> Use boosted trees to model interactions between distance, pickup time, and passenger count.</li>
           </ul>
         </div>
       </section>
@@ -81,10 +82,15 @@
         <div class="detail-copy">
           <dl class="result-metrics">
             <div>
+              <dt>1M</dt>
+              <dd>Raw trip records, with 99.8% retained after filtering</dd>
+            </div>
+            <div>
               <dt>$4.99</dt>
-              <dd>XGBoost root mean squared error (RMSE) on the notebook’s 30% evaluation split</dd>
+              <dd>XGBoost RMSE on 299,328 randomly held-out trips</dd>
             </div>
           </dl>
+          <p>A chronological split would test how the model performs on later trips.</p>
         </div>
       </section>
     </article>

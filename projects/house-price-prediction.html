@@ -23,19 +23,19 @@
     <a class="back-link" href="../index.html#ml">All projects</a>
     <article>
       <header class="project-intro">
-        <p class="category">Machine Learning</p>
+        <p class="category">Applied Machine Learning</p>
         <h1>House Price Prediction</h1>
-        <p class="lead">A regression notebook that uses housing characteristics to estimate sale prices on the Kaggle House Prices dataset.</p>
+        <p class="lead">A tabular regression study using feature selection and XGBoost to estimate home sale prices and inspect how the model uses property characteristics.</p>
       </header>
 
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd>Data preparation and regression modeling</dd>
+          <dd>Feature engineering, regression modeling, and model interpretation</dd>
         </div>
         <div>
           <dt>Timeline</dt>
-          <dd class="placeholder">[Month Year – Month Year]</dd>
+          <dd>2024</dd>
         </div>
         <div>
           <dt>Stack</dt>
@@ -43,26 +43,26 @@
         </div>
         <div>
           <dt>Links</dt>
-          <dd><a href="https://github.com/Cham75/House-prices-ML">Code</a></dd>
+          <dd><a href="https://github.com/Cham75/House-prices-ML/blob/main/Notebook.ipynb">Modeling notebook</a></dd>
         </div>
       </dl>
 
       <figure class="project-figure">
-        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
-        <figcaption>[Caption explaining the feature pipeline or feature-importance chart.]</figcaption>
+        <img src="../assets/house-feature-importance.svg" width="420" height="220" alt="The four highest XGBoost feature importance scores are 0.635 for overall quality, 0.078 for living area, 0.066 for full bathrooms, and 0.062 for garage capacity.">
+        <figcaption>Four highest relative feature importance scores from the fitted XGBoost model.</figcaption>
       </figure>
 
       <section class="detail-section">
         <h2>The problem</h2>
         <div class="detail-copy">
-          <p>Estimate the sale price of a home from a table of property characteristics with a mix of numeric, categorical, and missing values.</p>
+          <p>Estimate residential sale prices from a mix of numeric and categorical property attributes while managing missing data and redundant predictors.</p>
         </div>
       </section>
 
       <section class="detail-section">
         <h2>What I built</h2>
         <div class="detail-copy">
-          <p>I built a notebook that cleans and transforms the property records, trains an XGBoost regressor, and estimates prices on the competition test data.</p>
+          <p>I transformed property records, screened predictors by their correlation with sale price, and trained an XGBoost regressor on the resulting feature set.</p>
         </div>
       </section>
 
@@ -70,8 +70,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Screen features by correlation with sale price.</strong> The notebook uses the strength of the observed relationship to select model inputs.</li>
-            <li><strong>Inspect feature importance.</strong> After training, I checked which inputs the model relied on most.</li>
+            <li><strong>Preserve meaningful absence.</strong> Encode missing amenity values such as alley access to represent absence where the dataset defines it that way.</li>
+            <li><strong>Reduce the input space.</strong> Use a correlation threshold to select 10 predictors from the 79 original property features.</li>
+            <li><strong>Inspect model behavior.</strong> Rank the selected predictors using XGBoost feature importance.</li>
           </ul>
         </div>
       </section>
@@ -81,11 +82,15 @@
         <div class="detail-copy">
           <dl class="result-metrics">
             <div>
-              <dt>$32,285</dt>
-              <dd>XGBoost root mean squared error (RMSE) on the notebook’s 30% evaluation split</dd>
+              <dt>10 of 79</dt>
+              <dd>Predictors selected, an 87% reduction in input features</dd>
+            </div>
+            <div>
+              <dt>63.5%</dt>
+              <dd>Relative importance assigned to overall property quality</dd>
             </div>
           </dl>
-          <p>Feature selection ran before the split, so it used sale prices from the evaluation rows.</p>
+          <p>The initial $32,285 RMSE on 438 evaluation rows is exploratory because feature selection used their sale prices before the split. Fitting selection within each training fold would prevent that leakage.</p>
         </div>
       </section>
     </article>

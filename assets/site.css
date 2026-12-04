@@ -274,8 +274,24 @@ main.shell {
   display: grid;
 }
 
-.ml-grid .project-action {
+.ml-grid .project-media-preview {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
   margin-top: auto;
+  background: #fff;
+}
+
+.ml-grid .ml-result {
+  display: grid;
+  gap: .1rem;
+  margin-top: .75rem;
+  font-size: .875rem;
+}
+
+.ml-result strong {
+  color: var(--blue-dark);
+  font-size: 1.24rem;
+  line-height: 1.2;
 }
 
 .project-title {
@@ -427,11 +443,6 @@ main.shell {
   font-weight: 600;
 }
 
-.placeholder {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 .project-figure {
   margin-block: 1.75rem 2rem;
 }
@@ -459,16 +470,12 @@ main.shell {
   cursor: pointer;
 }
 
-.project-figure img,
-.figure-placeholder {
-  border: 1px solid var(--rule);
-  border-radius: .4rem;
-}
-
 .project-figure img {
   display: block;
   max-width: 100%;
   height: auto;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
 }
 
 .diagram-crop {
@@ -487,16 +494,6 @@ main.shell {
   width: min(100%, 37rem);
   padding: .65rem;
   background: var(--surface);
-}
-
-.figure-placeholder {
-  display: grid;
-  min-height: clamp(9rem, 26vw, 19rem);
-  place-items: center;
-  padding: 1rem;
-  background: var(--surface);
-  font-size: .9375rem;
-  text-align: center;
 }
 
 .project-figure figcaption {
