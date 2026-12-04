@@ -191,7 +191,7 @@ main.shell {
   list-style: none;
 }
 
-.project-list li + li {
+.project-list > li + li {
   border-top: 1px solid var(--rule);
 }
 
@@ -213,9 +213,7 @@ main.shell {
 }
 
 .featured-project {
-  grid-template-columns: minmax(0, 1fr) clamp(11rem, 23vw, 15rem);
-  align-items: center;
-  gap: 1.5rem;
+  display: block;
 }
 
 .project-title {
@@ -262,18 +260,6 @@ main.shell {
   transform: scale(1.7);
 }
 
-.project-preview {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  padding: .45rem;
-  border: 1px solid var(--rule);
-  border-radius: .4rem;
-  background: var(--surface);
-}
-
 .project-copy > p {
   max-width: 39rem;
   margin-top: .35rem;
@@ -281,14 +267,23 @@ main.shell {
   text-wrap: pretty;
 }
 
-.project-copy > .technologies {
-  margin-top: .5rem;
-  font-size: .875rem;
-  font-weight: 550;
+.project-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .65rem;
+  padding: 0;
+  list-style: none;
 }
 
-.technologies span {
-  margin-inline: .2em;
+.project-keywords > li {
+  padding: .12rem .45rem;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  background: var(--surface);
+  color: var(--blue-dark);
+  font-size: .875rem;
+  font-weight: 550;
 }
 
 .project-action {
@@ -530,14 +525,6 @@ main.shell {
     grid-template-columns: minmax(0, 1fr);
     gap: .45rem;
     padding-block: 1rem;
-  }
-
-  .featured-project {
-    gap: .75rem;
-  }
-
-  .project-preview {
-    max-width: 13.5rem;
   }
 
   .project-page {

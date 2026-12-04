@@ -76,7 +76,15 @@
             <li><strong>Use the target role as an input.</strong> The same résumé can receive different feedback depending on the role the candidate wants.</li>
             <li><strong>Extract document text before analysis.</strong> Azure AI Document Intelligence handles PDF layout, so the feedback prompt receives text and the target role.</li>
             <li><strong>Request structured JSON.</strong> Explicit fields let the interface place the summary, strengths, gaps, and suggestions in consistent sections.</li>
+            <li><strong>Carry identity through the API.</strong> The prototype reads the signed-in user identifier from Azure Static Web Apps when available and supports anonymous requests.</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Planned improvements</h2>
+        <div class="detail-copy">
+          <p>Model extraction, LLM analysis, and response validation as LangGraph nodes so each step can be tested independently. Require authentication before uploads and scope stored files to the signed-in user.</p>
         </div>
       </section>
 
