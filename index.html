@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hicham’s portfolio of projects in applied AI, cloud engineering, data center networking, and machine learning.">
-  <title>Selected Projects | Hicham</title>
+  <meta name="description" content="Hicham Serraj’s portfolio in cloud architecture, agentic AI, and AI infrastructure.">
+  <title>Hicham Serraj | Cloud &amp; AI Solutions Architect</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -13,91 +13,113 @@
     <div class="shell header-inner">
       <a class="wordmark" href="index.html">Hicham<span class="wordmark-dot" aria-hidden="true">.</span></a>
       <nav aria-label="Main">
-        <a href="index.html" aria-current="page">Projects</a>
         <a href="https://github.com/Cham75">GitHub</a>
+        <a href="https://www.linkedin.com/in/hicham-serraj-a9367b215/">LinkedIn</a>
+        <a href="resume.html">Résumé</a>
       </nav>
     </div>
   </header>
 
   <main id="main" class="shell">
     <header class="intro">
-      <h1>Selected projects</h1>
-      <p>I’m Hicham. My projects cover applied AI, Azure cloud engineering, data center networking, and machine learning.</p>
+      <p class="intro-name">Hicham Serraj</p>
+      <h1>Cloud &amp; AI Solutions Architect</h1>
+      <p class="lead">Designing and building cloud-native architectures, agentic AI applications, and AI infrastructure solutions.</p>
+      <ul class="certification-list" aria-label="Certifications">
+        <li>AWS Certified Generative AI Developer – Professional</li>
+        <li>Microsoft Certified: Azure Solutions Architect Expert</li>
+      </ul>
     </header>
 
-    <section class="project-group" aria-labelledby="ai-cloud">
-      <h2 id="ai-cloud">Agentic AI &amp;<br class="desktop-break"> Cloud Engineering</h2>
-      <ul class="project-list">
-        <li>
-          <a class="project-row" href="projects/medical-report-interpreter.html" aria-labelledby="medical-title">
-            <div class="project-copy">
-              <h3 id="medical-title">Medical Report Interpreter</h3>
-              <p>Explores how to make medical reports easier to read with plain-language explanations.</p>
-            </div>
-            <span class="project-action" aria-hidden="true">View project</span>
-          </a>
-        </li>
-        <li>
-          <a class="project-row" href="projects/ai-resume-analyzer.html" aria-labelledby="resume-title">
-            <div class="project-copy">
-              <h3 id="resume-title">AI Resume Analyzer</h3>
-              <p>Turns a PDF résumé and a target role into specific feedback and revision suggestions.</p>
-              <p class="technologies">Azure Functions <span aria-hidden="true">·</span> Document Intelligence <span aria-hidden="true">·</span> Gemini</p>
-            </div>
-            <span class="project-action" aria-hidden="true">View project</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <section aria-labelledby="selected-projects">
+      <h2 class="overview-heading" id="selected-projects">Selected projects</h2>
+      <section class="project-group" aria-labelledby="ai-cloud">
+        <h3 id="ai-cloud">Agentic AI &amp; Cloud Engineering</h3>
+        <ul class="project-list">
+          <li>
+            <a class="project-row featured-project" href="projects/medical-report-interpreter.html#architecture" aria-labelledby="medical-title">
+              <div class="project-copy">
+                <h4 id="medical-title" class="project-title">
+                  <span class="project-mark aws-mark"><img src="assets/aws-mark.svg" alt=""></span>
+                  <span>Medical Report Interpreter</span>
+                </h4>
+                <p>AWS-native agentic application that combines document processing, tool orchestration, and contextual retrieval to interpret complex medical reports.</p>
+                <p class="technologies">AWS <span aria-hidden="true">·</span> LangGraph <span aria-hidden="true">·</span> Python <span aria-hidden="true">·</span> React <span aria-hidden="true">·</span> RAG</p>
+                <span class="project-action" aria-hidden="true">Explore architecture →</span>
+              </div>
+              <img class="project-preview" src="assets/medical-report-workflow.svg" width="420" height="264" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="project-row featured-project" href="projects/ai-resume-analyzer.html#architecture" aria-labelledby="resume-title">
+              <div class="project-copy">
+                <h4 id="resume-title" class="project-title">
+                  <span class="project-mark azure-mark"><img src="assets/azure-mark.webp" width="900" height="490" alt=""></span>
+                  <span>AI Resume Analyzer</span>
+                </h4>
+                <p>Serverless GenAI application that extracts text from résumés and generates structured feedback for a target role.</p>
+                <p class="technologies">Azure Functions <span aria-hidden="true">·</span> Document Intelligence <span aria-hidden="true">·</span> Gemini <span aria-hidden="true">·</span> React</p>
+                <span class="project-action" aria-hidden="true">Explore architecture →</span>
+              </div>
+              <img class="project-preview" src="assets/azure-resume-workflow.svg" width="420" height="256" alt="">
+            </a>
+          </li>
+        </ul>
+      </section>
 
-    <section class="project-group" aria-labelledby="networking">
-      <h2 id="networking">Data Center Networking</h2>
-      <ul class="project-list">
-        <li>
-          <a class="project-row" href="projects/nvidia-dsx-air-lab.html" aria-labelledby="network-title" aria-describedby="network-status">
-            <div class="project-copy">
-              <h3 id="network-title">Leaf-Spine Ethernet Lab for NVIDIA DSX Air</h3>
-              <p class="status" id="network-status">Work in progress</p>
-              <p>Designed a four-switch Ethernet fabric and a test plan for VLAN connectivity and uplink failover.</p>
-              <p class="technologies">NVIDIA DSX Air <span aria-hidden="true">·</span> BGP <span aria-hidden="true">·</span> VLANs <span aria-hidden="true">·</span> ECMP</p>
-            </div>
-            <span class="project-action" aria-hidden="true">View project</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+      <section class="project-group" aria-labelledby="networking">
+        <h3 id="networking">AI Infrastructure &amp; Networking</h3>
+        <ul class="project-list">
+          <li>
+            <a class="project-row featured-project" href="projects/nvidia-dsx-air-lab.html#architecture" aria-labelledby="network-title" aria-describedby="network-status">
+              <div class="project-copy">
+                <h4 id="network-title" class="project-title">
+                  <span class="project-mark nvidia-mark"><img src="assets/nvidia-mark.png" width="600" height="337" alt=""></span>
+                  <span>AI Data Center Networking Lab</span>
+                </h4>
+                <p class="status" id="network-status">In progress</p>
+                <p>Leaf-spine Ethernet fabric designed to investigate multipath routing, network resilience, and failover in AI infrastructure.</p>
+                <p class="technologies">NVIDIA DSX Air <span aria-hidden="true">·</span> BGP <span aria-hidden="true">·</span> ECMP <span aria-hidden="true">·</span> VLANs</p>
+                <span class="project-action" aria-hidden="true">Explore topology →</span>
+              </div>
+              <img class="project-preview" src="assets/nvidia-leaf-spine.svg" width="420" height="240" alt="">
+            </a>
+          </li>
+        </ul>
+      </section>
 
-    <section class="project-group" aria-labelledby="ml">
-      <h2 id="ml">Machine Learning</h2>
-      <ul class="project-list">
-        <li>
-          <a class="project-row" href="projects/nyc-taxi-fare-prediction.html" aria-labelledby="taxi-title">
-            <div class="project-copy">
-              <h3 id="taxi-title">NYC Taxi Fare Prediction</h3>
-              <p>Engineered trip distance and time features, then explored linear regression and gradient boosting.</p>
-            </div>
-            <span class="project-action" aria-hidden="true">View project</span>
-          </a>
-        </li>
-        <li>
-          <a class="project-row" href="projects/house-price-prediction.html" aria-labelledby="house-title">
-            <div class="project-copy">
-              <h3 id="house-title">House Price Prediction</h3>
-              <p>Used housing features and XGBoost to estimate sale prices from tabular data.</p>
-            </div>
-            <span class="project-action" aria-hidden="true">View project</span>
-          </a>
-        </li>
-        <li>
-          <a class="project-row" href="projects/titanic-survival-prediction.html" aria-labelledby="titanic-title">
-            <div class="project-copy">
-              <h3 id="titanic-title">Titanic Survival Prediction</h3>
-              <p>Engineered passenger features and compared classifiers on the Kaggle Titanic dataset.</p>
-            </div>
-            <span class="project-action" aria-hidden="true">View project</span>
-          </a>
-        </li>
-      </ul>
+      <section class="project-group" aria-labelledby="ml">
+        <h3 id="ml">Applied Machine Learning</h3>
+        <ul class="project-list">
+          <li>
+            <a class="project-row" href="projects/nyc-taxi-fare-prediction.html" aria-labelledby="taxi-title">
+              <div class="project-copy">
+                <h4 id="taxi-title">NYC Taxi Fare Prediction</h4>
+                <p class="technologies">Feature engineering <span aria-hidden="true">·</span> Gradient boosting <span aria-hidden="true">·</span> Regression</p>
+              </div>
+              <span class="project-action" aria-hidden="true">View project</span>
+            </a>
+          </li>
+          <li>
+            <a class="project-row" href="projects/house-price-prediction.html" aria-labelledby="house-title">
+              <div class="project-copy">
+                <h4 id="house-title">House Price Prediction</h4>
+                <p class="technologies">XGBoost <span aria-hidden="true">·</span> Tabular data <span aria-hidden="true">·</span> Model evaluation</p>
+              </div>
+              <span class="project-action" aria-hidden="true">View project</span>
+            </a>
+          </li>
+          <li>
+            <a class="project-row" href="projects/titanic-survival-prediction.html" aria-labelledby="titanic-title">
+              <div class="project-copy">
+                <h4 id="titanic-title">Titanic Survival Prediction</h4>
+                <p class="technologies">Classification <span aria-hidden="true">·</span> Feature engineering</p>
+              </div>
+              <span class="project-action" aria-hidden="true">View project</span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </section>
   </main>
 </body>

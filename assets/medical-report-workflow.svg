@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="264" viewBox="0 0 420 264">
+  <title>Medical Report Interpreter on AWS</title>
+  <g fill="none" stroke="#7992b5" stroke-width="2">
+    <path d="M210 52v21m0 41v23H111v21m99-21h100v21"/>
+    <path d="M111 196v13h99v16m100-29v13H210"/>
+  </g>
+  <g stroke="#8ba3c4" stroke-width="1.5">
+    <rect x="60" y="12" width="300" height="40" rx="7" fill="#fff"/>
+    <rect x="60" y="74" width="300" height="40" rx="7" fill="#e4eeff"/>
+    <rect x="16" y="158" width="190" height="38" rx="7" fill="#fff"/>
+    <rect x="220" y="158" width="184" height="38" rx="7" fill="#fff"/>
+    <rect x="60" y="225" width="300" height="36" rx="7" fill="#e4eeff"/>
+  </g>
+  <g fill="#17243b" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+    <text x="210" y="38">React · medical report intake</text>
+    <text x="210" y="100">LangGraph orchestration</text>
+    <text x="111" y="182">Textract OCR</text>
+    <text x="312" y="182">Context retrieval</text>
+    <text x="210" y="249">Amazon Bedrock · explanation</text>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A work-in-progress leaf-spine Ethernet lab design for NVIDIA DSX Air, including BGP, VLAN, and ECMP validation planning.">
-  <title>Leaf-Spine Ethernet Lab for NVIDIA DSX Air | Hicham</title>
+  <title>AI Data Center Networking Lab | Hicham</title>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
@@ -23,10 +23,10 @@
     <a class="back-link" href="../index.html#networking">All projects</a>
     <article>
       <header class="project-intro">
-        <p class="category">Data Center Networking</p>
-        <h1>Leaf-Spine Ethernet Lab for NVIDIA DSX Air</h1>
-        <p class="lead">A four-switch lab designed to test how traffic between Linux hosts reroutes after an uplink failure.</p>
-        <p class="status">Work in progress</p>
+        <p class="category">AI Infrastructure &amp; Networking</p>
+        <h1>AI Data Center Networking Lab</h1>
+        <p class="lead">A four-switch leaf-spine Ethernet lab in NVIDIA DSX Air for investigating multipath routing and uplink failover.</p>
+        <p class="status">In progress</p>
       </header>
 
       <dl class="project-facts">
@@ -35,23 +35,18 @@
           <dd>Topology, addressing, and validation planning</dd>
         </div>
         <div>
-          <dt>Timeline</dt>
-          <dd><span class="placeholder">[Start month and year]</span> – Present</dd>
-        </div>
-        <div>
           <dt>Stack</dt>
           <dd>NVIDIA DSX Air, BGP, VLANs, ECMP</dd>
         </div>
-        <div>
-          <dt>Links</dt>
-          <dd class="placeholder">[Code or demo]</dd>
-        </div>
       </dl>
 
-      <figure class="project-figure">
-        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
-        <figcaption>Planned NVIDIA DSX Air topology with two leaves, two spines, and two Linux hosts.</figcaption>
-      </figure>
+      <section class="project-visual" id="architecture">
+        <h2>Network topology</h2>
+        <figure class="project-figure architecture-figure">
+          <img src="../assets/nvidia-leaf-spine.svg" width="420" height="240" alt="Each of two leaf switches is shown connected to both spine switches and one Linux host.">
+          <figcaption>Planned NVIDIA DSX Air topology with two leaves, two spines, and two Linux hosts.</figcaption>
+        </figure>
+      </section>
 
       <section class="detail-section">
         <h2>The problem</h2>
@@ -64,6 +59,7 @@
         <h2>What I built</h2>
         <div class="detail-copy">
           <p>I designed a leaf-spine Ethernet topology for NVIDIA DSX Air with two leaf switches, two spines, and two Linux hosts. I defined the IP addressing and BGP autonomous system plan for all four switches.</p>
+          <p>I also scoped a comparison of RoCE and InfiniBand for traffic between GPU servers.</p>
         </div>
       </section>
 
@@ -71,9 +67,9 @@
         <h2>Key decisions</h2>
         <div class="detail-copy">
           <ul>
+            <li><strong>Use two spines.</strong> Each leaf has a second path available when a single uplink is disabled.</li>
             <li><strong>Test normal operation first.</strong> Verify VLAN connectivity and check for equal-cost paths with both uplinks available.</li>
             <li><strong>Change one link at a time.</strong> Disable one uplink and check that traffic reaches the destination over the remaining path.</li>
-            <li><strong>Keep the fabric comparison focused.</strong> Scope the RoCE and InfiniBand comparison to traffic between GPU servers.</li>
           </ul>
         </div>
       </section>
@@ -82,7 +78,6 @@
         <h2>Results</h2>
         <div class="detail-copy">
           <p>The topology, addressing plan, and test cases are defined. The next step is to run the connectivity and failover tests in the lab.</p>
-          <p class="placeholder">[Add the observed VLAN connectivity and uplink failover results.]</p>
         </div>
       </section>
     </article>

@@ -34,10 +34,6 @@
           <dd>React interface and Python analysis API</dd>
         </div>
         <div>
-          <dt>Timeline</dt>
-          <dd class="placeholder">[Month Year – Month Year]</dd>
-        </div>
-        <div>
           <dt>Stack</dt>
           <dd>Azure Static Web Apps, Azure Functions, Gemini</dd>
         </div>
@@ -47,10 +43,13 @@
         </div>
       </dl>
 
-      <figure class="project-figure">
-        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
-        <figcaption>[Caption showing how a PDF becomes role-specific feedback.]</figcaption>
-      </figure>
+      <section class="project-visual" id="architecture">
+        <h2>Architecture</h2>
+        <figure class="project-figure architecture-figure">
+          <img src="../assets/azure-resume-workflow.svg" width="420" height="256" alt="React sends the PDF and target role to an Azure Function. It stores the PDF in Blob Storage and extracts text with Document Intelligence before Gemini returns JSON feedback.">
+          <figcaption>The Python API coordinates file storage, PDF text extraction, and role-specific feedback.</figcaption>
+        </figure>
+      </section>
 
       <section class="detail-section">
         <h2>The problem</h2>
@@ -75,6 +74,7 @@
         <div class="detail-copy">
           <ul>
             <li><strong>Use the target role as an input.</strong> The same résumé can receive different feedback depending on the role the candidate wants.</li>
+            <li><strong>Extract document text before analysis.</strong> Azure AI Document Intelligence handles PDF layout, so the feedback prompt receives text and the target role.</li>
             <li><strong>Request structured JSON.</strong> Explicit fields let the interface place the summary, strengths, gaps, and suggestions in consistent sections.</li>
           </ul>
         </div>
@@ -83,8 +83,7 @@
       <section class="detail-section">
         <h2>Results</h2>
         <div class="detail-copy">
-          <p>The prototype takes a candidate from PDF upload to a set of role-specific suggestions in a single workflow.</p>
-          <p class="placeholder">[Add an evaluation result or feedback from a test user.]</p>
+          <p>The prototype takes a candidate from PDF upload to a role-specific summary, strengths, gaps, missing keywords, and revision suggestions.</p>
         </div>
       </section>
     </article>

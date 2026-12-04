@@ -36,11 +36,11 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-h1, h2, h3, p, ul, dl, dd, figure {
+h1, h2, h3, h4, p, ul, dl, dd, figure {
   margin: 0;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   line-height: 1.2;
 }
 
@@ -57,7 +57,7 @@ h2 {
 }
 
 .shell {
-  width: min(100% - 3rem, 64rem);
+  width: min(100% - 3rem, 70rem);
   margin-inline: auto;
 }
 
@@ -121,10 +121,19 @@ main.shell {
 }
 
 .intro {
-  padding-block: 4rem 3.25rem;
+  padding-block: 3.5rem 2.75rem;
 }
 
-.intro p,
+.intro-name {
+  margin-bottom: .6rem;
+  color: var(--blue-dark);
+  font-size: .9375rem;
+  font-weight: 680;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.intro .lead,
 .project-intro .lead {
   max-width: 39rem;
   margin-top: 1rem;
@@ -132,6 +141,30 @@ main.shell {
   font-size: 1.125rem;
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+.certification-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+
+.certification-list li {
+  padding: .4rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--blue-dark);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.overview-heading {
+  margin-bottom: .8rem;
+  font-size: 1.3rem;
 }
 
 .project-group,
@@ -147,9 +180,10 @@ main.shell {
   border-bottom: 1px solid var(--rule);
 }
 
-.project-group h2 {
+.project-group > h3 {
   padding-top: 1.55rem;
   color: var(--blue-dark);
+  font-size: 1.125rem;
 }
 
 .project-list {
@@ -171,11 +205,73 @@ main.shell {
   text-decoration: none;
 }
 
-.project-row h3 {
+.project-row h4 {
   font-size: clamp(1.13rem, 2.4vw, 1.35rem);
   font-weight: 690;
   letter-spacing: -.024em;
   text-wrap: pretty;
+}
+
+.featured-project {
+  grid-template-columns: minmax(0, 1fr) clamp(11rem, 23vw, 15rem);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.project-title {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.project-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: .3rem;
+}
+
+.project-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.aws-mark {
+  padding: .27rem;
+  background: #000;
+}
+
+.azure-mark {
+  background: #0c1019;
+}
+
+.azure-mark img {
+  transform: scale(2.6);
+}
+
+.nvidia-mark {
+  border: 1px solid var(--rule);
+  background: var(--page);
+}
+
+.nvidia-mark img {
+  transform: scale(1.7);
+}
+
+.project-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  padding: .45rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--surface);
 }
 
 .project-copy > p {
@@ -196,11 +292,16 @@ main.shell {
 }
 
 .project-action {
+  display: inline-block;
   margin-top: .12rem;
   color: var(--blue);
   font-size: .875rem;
   font-weight: 650;
   white-space: nowrap;
+}
+
+.project-copy .project-action {
+  margin-top: .55rem;
 }
 
 .project-row:hover .project-action,
@@ -278,6 +379,15 @@ main.shell {
   margin-block: 1.75rem 2rem;
 }
 
+.project-visual {
+  margin-block: 1.75rem 2rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.project-visual .project-figure {
+  margin-block: .65rem 0;
+}
+
 .project-figure img,
 .figure-placeholder {
   border: 1px solid var(--rule);
@@ -288,6 +398,12 @@ main.shell {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+.architecture-figure img {
+  width: min(100%, 37rem);
+  padding: .65rem;
+  background: var(--surface);
 }
 
 .figure-placeholder {
@@ -370,11 +486,7 @@ main.shell {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .desktop-break {
-    display: none;
-  }
-
-  .project-group h2 {
+  .project-group > h3 {
     padding-top: 1.25rem;
   }
 
@@ -387,7 +499,7 @@ main.shell {
   }
 }
 
-@media (max-width: 34rem) {
+@media (max-width: 36rem) {
   .shell {
     width: calc(100% - 2rem);
   }
@@ -409,7 +521,7 @@ main.shell {
     padding-block: 2.65rem 2.15rem;
   }
 
-  .intro p,
+  .intro .lead,
   .project-intro .lead {
     font-size: 1rem;
   }
@@ -418,6 +530,14 @@ main.shell {
     grid-template-columns: minmax(0, 1fr);
     gap: .45rem;
     padding-block: 1rem;
+  }
+
+  .featured-project {
+    gap: .75rem;
+  }
+
+  .project-preview {
+    max-width: 13.5rem;
   }
 
   .project-page {

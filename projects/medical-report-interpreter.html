@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A project exploring plain-language explanations of medical reports.">
+  <meta name="description" content="An AWS-native agentic application that combines document processing and retrieval to explain medical reports in plain language.">
   <title>Medical Report Interpreter | Hicham</title>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -25,32 +25,31 @@
       <header class="project-intro">
         <p class="category">Agentic AI &amp; Cloud Engineering</p>
         <h1>Medical Report Interpreter</h1>
-        <p class="lead">A project exploring how to explain a medical report in plain language while keeping the original findings easy to find.</p>
+        <p class="lead">An AWS-native agentic application that combines document processing, tool orchestration, and contextual retrieval to explain medical reports in plain language.</p>
       </header>
 
       <dl class="project-facts">
         <div>
           <dt>Role</dt>
-          <dd class="placeholder">[Your contribution]</dd>
+          <dd>Serverless application design and implementation</dd>
         </div>
         <div>
           <dt>Timeline</dt>
-          <dd class="placeholder">[Month Year – Month Year]</dd>
+          <dd>2026</dd>
         </div>
         <div>
           <dt>Stack</dt>
-          <dd class="placeholder">[Main tools and services]</dd>
-        </div>
-        <div>
-          <dt>Links</dt>
-          <dd class="placeholder">[Code or demo]</dd>
+          <dd>AWS Lambda, Amazon Textract, Amazon Bedrock, LangGraph, Python, React</dd>
         </div>
       </dl>
 
-      <figure class="project-figure">
-        <div class="figure-placeholder">[Architecture diagram or screenshot]</div>
-        <figcaption>[Caption describing the report interpretation workflow or interface.]</figcaption>
-      </figure>
+      <section class="project-visual" id="architecture">
+        <h2>Architecture</h2>
+        <figure class="project-figure architecture-figure">
+          <img src="../assets/medical-report-workflow.svg" width="420" height="264" alt="Report intake leads to LangGraph orchestration, document extraction with Textract, contextual retrieval, and an explanation generated with Amazon Bedrock.">
+          <figcaption>High-level flow from report intake to an explanation grounded in the document and retrieved context.</figcaption>
+        </figure>
+      </section>
 
       <section class="detail-section">
         <h2>The problem</h2>
@@ -62,22 +61,28 @@
       <section class="detail-section">
         <h2>What I built</h2>
         <div class="detail-copy">
-          <p>The project aims to give readers a short overview of the report and explain unfamiliar terms in context.</p>
-          <p class="placeholder">[Describe the report input, how it is processed, and what the user sees.]</p>
+          <ul>
+            <li><strong>Report intake.</strong> API Gateway and Lambda handle the serverless application requests.</li>
+            <li><strong>Document extraction.</strong> Amazon Textract extracts text from PDFs and images for analysis alongside plain-text inputs.</li>
+            <li><strong>Agent workflow.</strong> LangGraph coordinates tools and contextual retrieval before Amazon Bedrock generates a plain-language response.</li>
+          </ul>
         </div>
       </section>
 
       <section class="detail-section">
         <h2>Key decisions</h2>
         <div class="detail-copy">
-          <p class="placeholder">[Describe how you chose to handle medical terminology, preserve uncertainty, or link explanations to the original report.]</p>
+          <ul>
+            <li><strong>Separate text extraction from inference.</strong> PDFs, images, and text inputs can feed the same explanation workflow once their text is available.</li>
+            <li><strong>Authenticate requests.</strong> I used Amazon Cognito and scoped service permissions with least-privilege IAM.</li>
+          </ul>
         </div>
       </section>
 
       <section class="detail-section">
         <h2>Results</h2>
         <div class="detail-copy">
-          <p class="placeholder">[Add the number or types of reports you tested and what you learned about the explanations.]</p>
+          <p>The prototype handles three input formats in one workflow, from submitting the report to receiving a plain-language explanation.</p>
         </div>
       </section>
     </article>
