@@ -103,10 +103,6 @@ main.shell {
   text-decoration: none;
 }
 
-.wordmark-dot {
-  color: var(--blue);
-}
-
 .site-header nav a {
   color: var(--muted);
   font-size: .9375rem;
@@ -124,16 +120,6 @@ main.shell {
   padding-block: 3.5rem 2.75rem;
 }
 
-.intro-name {
-  margin-bottom: .6rem;
-  color: var(--blue-dark);
-  font-size: .9375rem;
-  font-weight: 680;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.intro .lead,
 .project-intro .lead {
   max-width: 39rem;
   margin-top: 1rem;
@@ -141,6 +127,32 @@ main.shell {
   font-size: 1.125rem;
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+.intro-profile {
+  max-width: 53rem;
+  margin-top: 1.15rem;
+  padding: clamp(.85rem, 2.5vw, 1.25rem);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.intro-profile strong {
+  color: var(--ink);
+}
+
+.intro-profile > p + p,
+.intro-profile > .keyword-list {
+  margin-top: .75rem;
+}
+
+.intro-profile > .keyword-list > li {
+  background: var(--page);
 }
 
 .certification-list {
@@ -186,7 +198,8 @@ main.shell {
   font-size: 1.125rem;
 }
 
-.project-list {
+.project-list,
+.ml-grid {
   padding: 0;
   list-style: none;
 }
@@ -196,10 +209,7 @@ main.shell {
 }
 
 .project-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 1rem;
+  display: block;
   padding-block: 1.45rem;
   color: var(--ink);
   text-decoration: none;
@@ -212,8 +222,29 @@ main.shell {
   text-wrap: pretty;
 }
 
-.featured-project {
-  display: block;
+.ml-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  padding-block: 1.45rem;
+}
+
+.ml-grid .project-row {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: .75rem;
+  padding: .9rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+
+.ml-grid .project-row h4 {
+  font-size: 1.05rem;
+}
+
+.ml-grid .project-action {
+  margin-top: auto;
 }
 
 .project-title {
@@ -267,7 +298,7 @@ main.shell {
   text-wrap: pretty;
 }
 
-.project-keywords {
+.keyword-list {
   display: flex;
   flex-wrap: wrap;
   gap: .35rem;
@@ -276,7 +307,7 @@ main.shell {
   list-style: none;
 }
 
-.project-keywords > li {
+.keyword-list > li {
   padding: .12rem .45rem;
   border: 1px solid var(--rule);
   border-radius: .25rem;
@@ -475,7 +506,7 @@ main.shell {
   margin-top: .65rem;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 54rem) {
   .project-group,
   .detail-section {
     grid-template-columns: minmax(0, 1fr);
@@ -491,6 +522,13 @@ main.shell {
 
   .project-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .ml-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1rem;
   }
 }
 
@@ -516,14 +554,11 @@ main.shell {
     padding-block: 2.65rem 2.15rem;
   }
 
-  .intro .lead,
   .project-intro .lead {
     font-size: 1rem;
   }
 
   .project-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .45rem;
     padding-block: 1rem;
   }
 
