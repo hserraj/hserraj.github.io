@@ -275,23 +275,18 @@ main.shell {
 }
 
 .ml-grid .project-media-preview {
+  max-width: 16rem;
   aspect-ratio: 16 / 10;
   object-fit: contain;
   margin-top: auto;
   background: #fff;
 }
 
-.ml-grid .ml-result {
-  display: grid;
-  gap: .1rem;
-  margin-top: .75rem;
-  font-size: .875rem;
-}
-
-.ml-result strong {
-  color: var(--blue-dark);
-  font-size: 1.24rem;
-  line-height: 1.2;
+.kaggle-wordmark {
+  display: block;
+  width: 3.75rem;
+  height: auto;
+  margin-top: .55rem;
 }
 
 .project-title {

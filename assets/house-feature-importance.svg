@@ -1,21 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
-  <title>Top four XGBoost feature importances from the House Price Prediction notebook</title>
-  <g font-family="system-ui, sans-serif" font-size="19" fill="#17243b">
-    <text x="13" y="44">Overall quality</text>
-    <text x="13" y="91">Living area</text>
-    <text x="13" y="138">Full bathrooms</text>
-    <text x="13" y="185">Garage capacity</text>
-  </g>
-  <g>
-    <rect x="174" y="22" width="178" height="30" rx="4" fill="#1854ae"/>
-    <rect x="174" y="69" width="22" height="30" rx="4" fill="#83a4ce"/>
-    <rect x="174" y="116" width="19" height="30" rx="4" fill="#83a4ce"/>
-    <rect x="174" y="163" width="17" height="30" rx="4" fill="#83a4ce"/>
-  </g>
-  <g font-family="system-ui, sans-serif" font-size="18" fill="#17243b">
-    <text x="361" y="44">0.635</text>
-    <text x="205" y="91">0.078</text>
-    <text x="202" y="138">0.066</text>
-    <text x="200" y="185">0.062</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350">
+  <title>XGBoost relative feature importance for all ten selected predictors</title>
+  <g font-family="system-ui, sans-serif" fill="#17243b">
+    <path d="M176 12v294" stroke="#ded5c7"/>
+    <text x="176" y="327" font-size="14" text-anchor="middle">0%</text>
+    <path d="M269 12v294" stroke="#ded5c7"/>
+    <text x="269" y="327" font-size="14" text-anchor="middle">20%</text>
+    <path d="M362 12v294" stroke="#ded5c7"/>
+    <text x="362" y="327" font-size="14" text-anchor="middle">40%</text>
+    <path d="M455 12v294" stroke="#ded5c7"/>
+    <text x="455" y="327" font-size="14" text-anchor="middle">60%</text>
+    <text x="15" y="30" font-size="15">Overall quality</text>
+    <rect x="176" y="16" width="295.43" height="19" rx="3" fill="#1854ae"/>
+    <text x="478.43" y="30" font-size="14">63.53%</text>
+    <text x="15" y="59" font-size="15">Living area</text>
+    <rect x="176" y="45" width="36.35" height="19" rx="3" fill="#698cb9"/>
+    <text x="219.35" y="59" font-size="14">7.82%</text>
+    <text x="15" y="88" font-size="15">Full bathrooms</text>
+    <rect x="176" y="74" width="30.89" height="19" rx="3" fill="#698cb9"/>
+    <text x="213.89" y="88" font-size="14">6.64%</text>
+    <text x="15" y="117" font-size="15">Garage capacity</text>
+    <rect x="176" y="103" width="28.88" height="19" rx="3" fill="#698cb9"/>
+    <text x="211.88" y="117" font-size="14">6.21%</text>
+    <text x="15" y="146" font-size="15">First-floor area</text>
+    <rect x="176" y="132" width="19.35" height="19" rx="3" fill="#698cb9"/>
+    <text x="202.35" y="146" font-size="14">4.16%</text>
+    <text x="15" y="175" font-size="15">Basement area</text>
+    <rect x="176" y="161" width="18.35" height="19" rx="3" fill="#698cb9"/>
+    <text x="201.35" y="175" font-size="14">3.95%</text>
+    <text x="15" y="204" font-size="15">Remodeling year</text>
+    <rect x="176" y="190" width="15.76" height="19" rx="3" fill="#698cb9"/>
+    <text x="198.76" y="204" font-size="14">3.39%</text>
+    <text x="15" y="233" font-size="15">Garage area</text>
+    <rect x="176" y="219" width="8.77" height="19" rx="3" fill="#698cb9"/>
+    <text x="191.77" y="233" font-size="14">1.89%</text>
+    <text x="15" y="262" font-size="15">Construction year</text>
+    <rect x="176" y="248" width="7.15" height="19" rx="3" fill="#698cb9"/>
+    <text x="190.15" y="262" font-size="14">1.54%</text>
+    <text x="15" y="291" font-size="15">Number of rooms</text>
+    <rect x="176" y="277" width="4.06" height="19" rx="3" fill="#698cb9"/>
+    <text x="187.06" y="291" font-size="14">0.87%</text>
   </g>
 </svg>
