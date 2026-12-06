@@ -37,9 +37,13 @@ jobs:
       - name: Install dependencies
         run: python -m pip install beautifulsoup4
 
-      - name: Update Vectorize knowledge
+      - name: Synchronize Vectorize knowledge
         env:
           CHAT_API_KEY: ${{ secrets.CHAT_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$CHAT_API_KEY"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
           python scripts/ingest.py
