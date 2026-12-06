@@ -37,31 +37,57 @@
     const heading = document.createElement("strong");
     heading.textContent = label;
 
+    const body = document.createElement("div");
 
-const body = document.createElement("div");
+    if (user) {
 
-if (user) {
-  body.textContent = content;
-} else {
-  body.className = "chat-answer";
+      // User messages are always plain text
+      body.textContent = content;
 
-  if (window.marked && window.DOMPurify) {
-    body.innerHTML = DOMPurify.sanitize(
-      marked.parse(content),
-      {
-        USE_PROFILES: { html: true },
-        FORBID_TAGS: ["img", "form", "iframe", "style"]
+    } else {
+
+      body.className = "chat-answer";
+
+      // Render Markdown securely
+      if (window.marked && window.DOMPurify) {
+
+        try {
+          body.innerHTML = window.DOMPurify.sanitize(
+            window.marked.parse(content),
+            {
+              USE_PROFILES: { html: true },
+
+              FORBID_TAGS: [
+                "img",
+                "form",
+                "iframe",
+                "style",
+                "script",
+                "input",
+                "button",
+                "object",
+                "embed"
+              ],
+
+              FORBID_ATTR: ["style"]
+            }
+          );
+
+        } catch {
+          body.textContent = content;
+        }
+
+      } else {
+
+        // Fallback if Markdown libraries are unavailable
+        body.textContent = content;
       }
-    );
-  } else {
-    body.textContent = content;
-  }
-}
-
+    }
 
     article.append(heading, body);
     log.append(article);
 
+    // Keep only the latest 12 messages
     while (log.children.length > 12) {
       log.firstElementChild.remove();
     }
@@ -73,11 +99,52 @@ if (user) {
 
 
   // ==========================================
-  // DISPLAY CLICKABLE RAG SOURCES
+  // EXTRACT CITATIONS FROM THE ANSWER
   // ==========================================
 
-  function appendSources(article, sources) {
+  function extractCitedIds(answer) {
+
+    if (typeof answer !== "string") {
+      return new Set();
+    }
+
+    const citedIds = new Set(
+      [...answer.matchAll(
+        /\[(\d+(?:\s*,\s*\d+)*)\]/g
+      )]
+        .flatMap(match => match[1].split(","))
+        .map(value => Number(value.trim()))
+    );
+
+    return citedIds;
+  }
+
+
+  // ==========================================
+  // DISPLAY ONLY CITED RAG SOURCES
+  // ==========================================
+
+  function appendSources(article, sources, answer) {
+
     if (!Array.isArray(sources) || !sources.length) {
+      return;
+    }
+
+    // Extract source IDs actually cited by the LLM
+    const citedIds = extractCitedIds(answer);
+
+    if (!citedIds.size) {
+      return;
+    }
+
+    // Keep only sources referenced in the answer
+    const citedSources = sources.filter(
+      source =>
+        source &&
+        citedIds.has(source.id)
+    );
+
+    if (!citedSources.length) {
       return;
     }
 
@@ -85,13 +152,13 @@ if (user) {
     sourceBox.className = "chat-sources";
 
     const label = document.createElement("strong");
-    label.textContent = "Retrieved sources";
+    label.textContent = "Sources";
 
     sourceBox.append(label);
 
     const seenUrls = new Set();
 
-    for (const source of sources) {
+    for (const source of citedSources) {
 
       if (!source || typeof source.url !== "string") {
         continue;
@@ -171,6 +238,7 @@ if (user) {
     let timer;
 
     try {
+
       status.textContent = "Generating an answer…";
 
       const controller = new AbortController();
@@ -179,6 +247,11 @@ if (user) {
         () => controller.abort(),
         90000
       );
+
+
+      // ======================================
+      // CALL CLOUDFLARE WORKER API
+      // ======================================
 
       const response = await fetch(API, {
         method: "POST",
@@ -193,7 +266,10 @@ if (user) {
       const data = await response.json().catch(() => null);
 
 
-      // Handle rate limiting
+      // ======================================
+      // HANDLE RATE LIMITING
+      // ======================================
+
       if (response.status === 429) {
         throw new Error(
           "Too many requests. Please try again in a minute."
@@ -201,7 +277,10 @@ if (user) {
       }
 
 
-      // Validate API response
+      // ======================================
+      // VALIDATE API RESPONSE
+      // ======================================
+
       if (
         !response.ok ||
         !data?.success ||
@@ -214,21 +293,28 @@ if (user) {
       }
 
 
-      // Display the user's question
+      // ======================================
+      // DISPLAY QUESTION AND ANSWER
+      // ======================================
+
       appendMessage("You", question, true);
 
+      const answer = data.answer.trim();
 
-      // Display the AI-generated answer
       const assistantMessage = appendMessage(
         "AI portfolio assistant",
-        data.answer.trim()
+        answer
       );
 
 
-      // Display clickable retrieved sources
+      // ======================================
+      // DISPLAY ONLY CITED SOURCES
+      // ======================================
+
       appendSources(
         assistantMessage,
-        data.sources
+        data.sources,
+        answer
       );
 
 
