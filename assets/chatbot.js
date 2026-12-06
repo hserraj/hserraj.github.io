@@ -5,6 +5,9 @@
   const API =
     "https://portfolio-assistant.hserraj75.workers.dev/chat";
 
+  const PORTFOLIO_ORIGIN =
+    "https://hserraj.github.io";
+
   const form = document.getElementById("portfolio-chat-form");
 
   if (!form) return;
@@ -19,6 +22,11 @@
   ];
 
   let busy = false;
+
+
+  // ==========================================
+  // DISPLAY CHAT MESSAGES
+  // ==========================================
 
   function appendMessage(label, content, user = false) {
     const article = document.createElement("article");
@@ -40,7 +48,89 @@
     }
 
     log.scrollTop = log.scrollHeight;
+
+    return article;
   }
+
+
+  // ==========================================
+  // DISPLAY CLICKABLE RAG SOURCES
+  // ==========================================
+
+  function appendSources(article, sources) {
+    if (!Array.isArray(sources) || !sources.length) {
+      return;
+    }
+
+    const sourceBox = document.createElement("div");
+    sourceBox.className = "chat-sources";
+
+    const label = document.createElement("strong");
+    label.textContent = "Retrieved sources";
+
+    sourceBox.append(label);
+
+    const seenUrls = new Set();
+
+    for (const source of sources) {
+
+      if (!source || typeof source.url !== "string") {
+        continue;
+      }
+
+      let url;
+
+      try {
+        url = new URL(source.url);
+      } catch {
+        continue;
+      }
+
+      // Only allow links to the portfolio
+      if (url.origin !== PORTFOLIO_ORIGIN) {
+        continue;
+      }
+
+      // Avoid duplicate source links
+      if (seenUrls.has(url.href)) {
+        continue;
+      }
+
+      seenUrls.add(url.href);
+
+      const link = document.createElement("a");
+
+      link.href = url.href;
+
+      const title =
+        typeof source.title === "string"
+          ? source.title
+          : "Portfolio";
+
+      const sourceId =
+        Number.isInteger(source.id)
+          ? `[${source.id}] `
+          : "";
+
+      link.textContent = `${sourceId}${title}`;
+
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      sourceBox.append(link);
+    }
+
+    // Only display the section if valid links exist
+    if (seenUrls.size > 0) {
+      article.append(sourceBox);
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+
+
+  // ==========================================
+  // SUBMIT QUESTION TO RAG API
+  // ==========================================
 
   async function submit(event) {
     event.preventDefault();
@@ -83,12 +173,16 @@
 
       const data = await response.json().catch(() => null);
 
+
+      // Handle rate limiting
       if (response.status === 429) {
         throw new Error(
           "Too many requests. Please try again in a minute."
         );
       }
 
+
+      // Validate API response
       if (
         !response.ok ||
         !data?.success ||
@@ -100,12 +194,26 @@
         );
       }
 
+
+      // Display the user's question
       appendMessage("You", question, true);
-      appendMessage(
+
+
+      // Display the AI-generated answer
+      const assistantMessage = appendMessage(
         "AI portfolio assistant",
         data.answer.trim()
       );
 
+
+      // Display clickable retrieved sources
+      appendSources(
+        assistantMessage,
+        data.sources
+      );
+
+
+      // Clear input
       input.value = "";
 
       status.textContent =
@@ -114,6 +222,7 @@
           : "";
 
     } catch (error) {
+
       status.textContent =
         error.name === "AbortError"
           ? "The request timed out. Please try again."
@@ -122,7 +231,9 @@
             : error.message;
 
     } finally {
+
       clearTimeout(timer);
+
       busy = false;
       send.disabled = false;
       input.readOnly = false;
@@ -132,6 +243,11 @@
       });
     }
   }
+
+
+  // ==========================================
+  // EVENT LISTENERS
+  // ==========================================
 
   form.addEventListener("submit", submit);
 
@@ -153,9 +269,15 @@
     });
   });
 
+
+  // ==========================================
+  // INITIALIZE CHATBOT
+  // ==========================================
+
   send.disabled = false;
 
   suggestions.forEach(button => {
     button.disabled = false;
   });
+
 })();

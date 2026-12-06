@@ -28,3 +28,30 @@
   .portfolio-chat { margin-bottom: 2rem; }
   .chat-form { align-items: stretch; flex-direction: column; }
 }
+/* RAG source references */
+
+.chat-sources {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule, #d1d5db);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.chat-sources strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.chat-sources a {
+  display: block;
+  margin-top: 0.3rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.chat-sources a:hover {
+  opacity: 0.75;
+}
