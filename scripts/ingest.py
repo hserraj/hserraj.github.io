@@ -34,7 +34,7 @@ CHUNK_OVERLAP = 200
 BATCH_SIZE = 10
 
 DELETE_BATCH_SIZE = 100
-MUTATION_TIMEOUT = 120
+VISIBILITY_TIMEOUT = 120
 POLL_INTERVAL = 2
 
 
@@ -293,49 +293,36 @@ def list_vector_ids(account_id, token):
 
 
 # ==========================================
-# WAIT FOR VECTORIZE MUTATION
+# VERIFY VECTORIZE READ-BACK
 # ==========================================
 
-def wait_for_mutation(
-    account_id,
-    token,
-    mutation_id
-):
+def wait_for_vectors(account_id, token, ids, expected_metadata):
 
-    if not mutation_id:
-        raise RuntimeError(
-            "Missing Vectorize mutation ID"
-        )
-
-    print(f"Waiting for mutation: {mutation_id}")
-
-    deadline = (
-        time.monotonic() + MUTATION_TIMEOUT
-    )
+    # Index info reports only a single mutation watermark. Read the
+    # vectors themselves so later mutations cannot hide a completed write.
+    deadline = time.monotonic() + VISIBILITY_TIMEOUT
 
     while time.monotonic() < deadline:
 
-        info = vectorize_api(
+        vectors = vectorize_api(
             account_id,
             token,
-            "info"
+            "get_by_ids",
+            method="POST",
+            payload={"ids": ids}
         )
-
-        processed_mutation = info.get(
-            "processedUpToMutation"
-        )
-
-        if processed_mutation == mutation_id:
-
-            print("Mutation confirmed.")
-
+        actual_metadata = {
+            vector["id"]: vector.get("metadata")
+            for vector in vectors
+        }
+        if actual_metadata == expected_metadata:
             return
 
         time.sleep(POLL_INTERVAL)
 
     raise RuntimeError(
-        "Vectorize mutation not confirmed. "
-        "Synchronization stopped to protect the index."
+        f"Vectorize did not return the expected state for {len(ids)} vectors "
+        f"within {VISIBILITY_TIMEOUT} seconds."
     )
 
 
@@ -399,7 +386,7 @@ def reconcile_index(
                 i:i + DELETE_BATCH_SIZE
             ]
 
-            result = vectorize_api(
+            vectorize_api(
                 account_id,
                 token,
                 "delete_by_ids",
@@ -410,11 +397,7 @@ def reconcile_index(
             )
 
             # Confirm deletion before continuing
-            wait_for_mutation(
-                account_id,
-                token,
-                result.get("mutationId")
-            )
+            wait_for_vectors(account_id, token, batch, {})
 
             print(
                 f"Deleted {len(batch)} obsolete vectors"
@@ -623,16 +606,23 @@ def main():
             api_key
         )
 
-        # Retrieve the asynchronous mutation ID
-        mutation_id = result.get(
-            "result", {}
-        ).get("mutationId")
+        mutation_id = result.get("result", {}).get("mutationId")
+        print(f"Waiting to verify upsert {mutation_id}")
 
-        # Confirm successful indexing
-        wait_for_mutation(
+        # Stable IDs can already exist with older content.
+        expected_metadata = {
+            chunk["id"]: {
+                "title": chunk["title"],
+                "text": chunk["text"],
+                "url": chunk["url"]
+            }
+            for chunk in batch
+        }
+        wait_for_vectors(
             account_id,
             cf_token,
-            mutation_id
+            list(expected_metadata),
+            expected_metadata
         )
 
         print(
