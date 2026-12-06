@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Hicham Serraj built a portfolio assistant with semantic retrieval, streamed answers, and source citations.">
+  <title>Portfolio RAG Architecture | Hicham Serraj</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">Hicham Serraj</a>
+      <nav aria-label="Main">
+        <a href="../index.html#engineering-projects">Projects</a>
+        <a href="https://github.com/Cham75">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell project-page">
+    <a class="back-link" href="../index.html#portfolio-chat-heading">Back to the RAG assistant</a>
+    <article>
+      <header class="project-intro">
+        <p class="category">Agentic AI &amp; Cloud Engineering</p>
+        <h1>Portfolio RAG Architecture</h1>
+        <p class="lead">I built a Q&amp;A assistant that retrieves relevant passages from my public portfolio and links answers to the pages they came from.</p>
+      </header>
+
+      <section class="detail-section" aria-labelledby="architecture">
+        <h2 id="architecture">Architecture</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Ingest.</strong> A GitHub Actions workflow extracts text from the homepage and project pages, splits it into overlapping passages, and indexes embeddings in Cloudflare Vectorize with the source URLs.</li>
+            <li><strong>Retrieve.</strong> A Cloudflare Worker embeds each question with BGE-M3 and queries Vectorize for the five closest passages.</li>
+            <li><strong>Generate and cite.</strong> The model receives the retrieved passages with numbered references. The browser displays the answer as it streams and links to the portfolio pages it cites.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="key-decisions">
+        <h2 id="key-decisions">Key decisions</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Keep the index in sync.</strong> The workflow assigns stable passage IDs and removes obsolete entries after confirming the latest passages were indexed.</li>
+            <li><strong>Separate chat from indexing.</strong> The public chat endpoint is rate-limited. Index updates go through a separate authenticated endpoint.</li>
+            <li><strong>Make answers traceable.</strong> The prompt asks the model to acknowledge missing evidence. The UI shows source links only for references cited in the answer.</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

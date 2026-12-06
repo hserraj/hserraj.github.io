@@ -1,13 +1,16 @@
 .portfolio-chat {
   margin-bottom: 2.75rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.portfolio-chat .chat-intro { color: var(--muted); }
+.chat-architecture-link { font-weight: 700; }
+.chat-panel {
+  margin-top: .85rem;
+  padding: clamp(.85rem, 2vw, 1.15rem);
   border: 1px solid var(--rule);
   border-radius: .55rem;
   background: var(--surface);
 }
-.portfolio-chat h2 { font-size: 1.3rem; }
-.portfolio-chat .chat-intro { margin-top: .35rem; color: var(--muted); }
-.chat-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1rem .75rem; }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .75rem; }
 .portfolio-chat button, .portfolio-chat textarea { font: inherit; }
 .chat-suggestions button { padding: .35rem .7rem; border: 1px solid var(--rule); border-radius: .35rem; background: var(--page); color: var(--blue-dark); font-size: .875rem; cursor: pointer; text-align: left; }
 .chat-form { display: flex; align-items: flex-end; gap: .65rem; }

@@ -116,7 +116,7 @@ main.shell {
 }
 
 .intro {
-  padding-block: 3.5rem 2.75rem;
+  padding-block: 1.5rem 2.75rem;
 }
 
 .intro-heading {
@@ -147,7 +147,7 @@ main.shell {
 }
 
 .intro-profile {
-  margin-top: 1.15rem;
+  margin-top: .65rem;
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.6;
@@ -596,7 +596,7 @@ main.shell {
   }
 
   .intro {
-    padding-block: 2.65rem 2.15rem;
+    padding-block-end: 2.15rem;
   }
 
   .project-intro .lead {
