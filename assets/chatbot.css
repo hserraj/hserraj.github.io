@@ -55,3 +55,64 @@
 .chat-sources a:hover {
   opacity: 0.75;
 }
+
+
+.chat-answer {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.chat-answer p {
+  margin-bottom: .65rem;
+  white-space: normal;
+}
+
+.chat-answer strong {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+  margin: 0;
+  font-weight: 700;
+}
+
+.chat-answer ul,
+.chat-answer ol {
+  padding-left: 1.5rem;
+  margin-block: .6rem;
+}
+
+.chat-answer li {
+  margin-bottom: .3rem;
+}
+
+.chat-answer h1,
+.chat-answer h2,
+.chat-answer h3,
+.chat-answer h4 {
+  font-size: 1.05rem;
+  margin-block: 1rem .5rem;
+}
+
+.chat-answer pre {
+  padding: .8rem;
+  background: var(--surface);
+  border-radius: .4rem;
+  overflow-x: auto;
+}
+
+.chat-answer table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-block: .8rem;
+}
+
+.chat-answer th,
+.chat-answer td {
+  border: 1px solid var(--rule);
+  padding: .5rem;
+}
+
+.chat-answer > :last-child {
+  margin-bottom: 0;
+}

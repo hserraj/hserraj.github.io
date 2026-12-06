@@ -37,8 +37,27 @@
     const heading = document.createElement("strong");
     heading.textContent = label;
 
-    const body = document.createElement("p");
+
+const body = document.createElement("div");
+
+if (user) {
+  body.textContent = content;
+} else {
+  body.className = "chat-answer";
+
+  if (window.marked && window.DOMPurify) {
+    body.innerHTML = DOMPurify.sanitize(
+      marked.parse(content),
+      {
+        USE_PROFILES: { html: true },
+        FORBID_TAGS: ["img", "form", "iframe", "style"]
+      }
+    );
+  } else {
     body.textContent = content;
+  }
+}
+
 
     article.append(heading, body);
     log.append(article);
