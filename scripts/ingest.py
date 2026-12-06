@@ -332,6 +332,26 @@ def wait_for_vectors(account_id, token, ids, expected_metadata):
 # RECONCILE THE VECTORIZE INDEX
 # ==========================================
 
+def wait_for_listing(account_id, token, current_ids, *, allow_obsolete):
+    """Wait for list-vectors to reflect the writes verified by ID."""
+    deadline = time.monotonic() + VISIBILITY_TIMEOUT
+    while True:
+        stored_ids = list_vector_ids(account_id, token)
+        missing_ids = current_ids - stored_ids
+        obsolete_ids = stored_ids - current_ids
+        if not missing_ids and (allow_obsolete or not obsolete_ids):
+            return stored_ids
+        if time.monotonic() >= deadline:
+            break
+        time.sleep(POLL_INTERVAL)
+
+    phase = "before stale-vector deletion" if allow_obsolete else "after stale-vector deletion"
+    raise RuntimeError(
+        f"Vectorize listing did not converge {phase} within {VISIBILITY_TIMEOUT} seconds "
+        f"({len(missing_ids)} current IDs missing, {len(obsolete_ids)} obsolete IDs listed)."
+    )
+
+
 def reconcile_index(
     account_id,
     token,
@@ -346,21 +366,11 @@ def reconcile_index(
 
     print("\nReconciling Vectorize index...\n")
 
-    # Retrieve every stored vector ID
-    stored_ids = list_vector_ids(
-        account_id,
-        token
+    # Listing can lag behind direct read-back. Keep the deletion guard
+    # until a complete listing includes every current vector.
+    stored_ids = wait_for_listing(
+        account_id, token, current_ids, allow_obsolete=True
     )
-
-    # Ensure all current chunks exist before deleting
-    missing_ids = current_ids - stored_ids
-
-    if missing_ids:
-
-        raise RuntimeError(
-            f"{len(missing_ids)} current vectors are missing. "
-            "Aborting stale vector deletion."
-        )
 
     # Identify vectors no longer present in the portfolio
     stale_ids = sorted(
@@ -405,19 +415,12 @@ def reconcile_index(
                 f"Deleted {len(batch)} obsolete vectors"
             )
 
-    # Final verification
-    final_ids = list_vector_ids(
-        account_id,
-        token
-    )
-
-    if final_ids != current_ids:
-
-        raise RuntimeError(
-            "Final index verification failed"
+        # A deletion can be visible by ID before it reaches the listing.
+        stored_ids = wait_for_listing(
+            account_id, token, current_ids, allow_obsolete=False
         )
 
-    print(f"\nFinal vector count: {len(final_ids)}")
+    print(f"\nFinal vector count: {len(stored_ids)}")
 
     print(
         "Knowledge base synchronized successfully!"
