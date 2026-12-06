@@ -6,6 +6,8 @@
   <meta name="description" content="Hicham Serraj’s portfolio in cloud architecture, agentic AI, and AI infrastructure.">
   <title>Hicham SERRAJ | Cloud &amp; AI Solutions Architect</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/chatbot.css">
+<script src="assets/chatbot.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,6 +49,24 @@
         </ul>
       </section>
     </header>
+    <section class="portfolio-chat" aria-labelledby="portfolio-chat-heading">
+      <h2 id="portfolio-chat-heading">Ask my AI assistant</h2>
+      <p class="chat-intro">Explore my professional experience, certifications and engineering projects.</p>
+      <div class="chat-suggestions" aria-label="Suggested questions">
+        <button type="button" disabled>What are your certifications?</button>
+        <button type="button" disabled>What are your main technical skills?</button>
+        <button type="button" disabled>What AI projects have you built?</button>
+      </div>
+      <div id="chat-log" class="chat-log" role="log" aria-label="Assistant responses" aria-live="polite"></div>
+      <form id="portfolio-chat-form" class="chat-form">
+        <textarea id="chat-question" aria-label="Your question" placeholder="Ask a question about my portfolio…" rows="2" maxlength="2000" required></textarea>
+        <button id="chat-send" type="submit" disabled>Ask</button>
+      </form>
+      <div id="chat-verification" class="chat-verification"></div>
+      <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
+      <p class="chat-note">Powered by Gemma 4 and Cloudflare Workers AI. AI-generated answers may be inaccurate. Please do not enter personal or confidential information.</p>
+      <noscript><p class="chat-note">Enable JavaScript to use the assistant.</p></noscript>
+    </section>
 
     <section aria-labelledby="engineering-projects">
       <h2 class="overview-heading" id="engineering-projects">Engineering projects</h2>

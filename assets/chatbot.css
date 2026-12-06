@@ -1,0 +1,30 @@
+.portfolio-chat {
+  margin-bottom: 2.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: .55rem;
+  background: var(--surface);
+}
+.portfolio-chat h2 { font-size: 1.3rem; }
+.portfolio-chat .chat-intro { margin-top: .35rem; color: var(--muted); }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1rem .75rem; }
+.portfolio-chat button, .portfolio-chat textarea { font: inherit; }
+.chat-suggestions button { padding: .35rem .7rem; border: 1px solid var(--rule); border-radius: .35rem; background: var(--page); color: var(--blue-dark); font-size: .875rem; cursor: pointer; text-align: left; }
+.chat-form { display: flex; align-items: flex-end; gap: .65rem; }
+.chat-form textarea { flex: 1; min-width: 0; min-height: 3rem; resize: vertical; padding: .65rem .8rem; border: 1px solid var(--rule); border-radius: .35rem; background: var(--page); color: var(--ink); }
+.chat-form button { padding: .65rem 1rem; border: 1px solid var(--blue-dark); border-radius: .35rem; background: var(--blue-dark); color: #fff; font-weight: 650; cursor: pointer; }
+.portfolio-chat button:disabled { opacity: .6; cursor: not-allowed; }
+.portfolio-chat button:focus-visible, .portfolio-chat textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.chat-note, .chat-status { color: var(--muted); font-size: .82rem; margin-top: .6rem; }
+.chat-status:empty, .chat-log:empty { display: none; }
+.chat-log { max-height: 26rem; overflow-y: auto; margin-block: .9rem; display: grid; gap: .8rem; }
+.chat-message { padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: .35rem; background: var(--page); overflow-wrap: anywhere; }
+.chat-message.user { margin-left: clamp(0rem, 5vw, 3rem); }
+.chat-message strong { display: block; font-size: .8rem; color: var(--blue-dark); margin-bottom: .3rem; }
+.chat-message p { white-space: pre-wrap; }
+.chat-verification { margin-top: .5rem; }
+.chat-verification:empty { margin: 0; }
+@media (max-width: 36rem) {
+  .portfolio-chat { margin-bottom: 2rem; }
+  .chat-form { align-items: stretch; flex-direction: column; }
+}
