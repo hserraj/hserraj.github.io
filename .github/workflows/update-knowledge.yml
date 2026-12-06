@@ -46,4 +46,4 @@ jobs:
           test -n "$CHAT_API_KEY"
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          python scripts/ingest.py
+          python -u scripts/ingest.py

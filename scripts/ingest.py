@@ -34,8 +34,8 @@ CHUNK_OVERLAP = 200
 BATCH_SIZE = 10
 
 DELETE_BATCH_SIZE = 100
-VISIBILITY_TIMEOUT = 120
-POLL_INTERVAL = 2
+VISIBILITY_TIMEOUT = 300
+POLL_INTERVAL = 5
 
 
 # ==========================================
@@ -296,33 +296,35 @@ def list_vector_ids(account_id, token):
 # VERIFY VECTORIZE READ-BACK
 # ==========================================
 
+def get_vector_metadata(account_id, token, ids):
+
+    vectors = vectorize_api(
+        account_id,
+        token,
+        "get_by_ids",
+        method="POST",
+        payload={"ids": ids}
+    )
+    return {vector["id"]: vector.get("metadata") for vector in vectors}
+
+
 def wait_for_vectors(account_id, token, ids, expected_metadata):
 
-    # Index info reports only a single mutation watermark. Read the
-    # vectors themselves so later mutations cannot hide a completed write.
+    # Read the vectors themselves so a later mutation cannot hide a
+    # completed write by replacing the index's mutation watermark.
     deadline = time.monotonic() + VISIBILITY_TIMEOUT
-
-    while time.monotonic() < deadline:
-
-        vectors = vectorize_api(
-            account_id,
-            token,
-            "get_by_ids",
-            method="POST",
-            payload={"ids": ids}
-        )
-        actual_metadata = {
-            vector["id"]: vector.get("metadata")
-            for vector in vectors
-        }
+    while True:
+        actual_metadata = get_vector_metadata(account_id, token, ids)
         if actual_metadata == expected_metadata:
             return
-
+        if time.monotonic() >= deadline:
+            break
         time.sleep(POLL_INTERVAL)
 
     raise RuntimeError(
-        f"Vectorize did not return the expected state for {len(ids)} vectors "
-        f"within {VISIBILITY_TIMEOUT} seconds."
+        f"Vectorize returned {len(actual_metadata)} of {len(ids)} requested vectors "
+        f"after {VISIBILITY_TIMEOUT} seconds. "
+        f"Expected {len(expected_metadata)} vectors with matching metadata."
     )
 
 
@@ -595,21 +597,11 @@ def main():
         ) + 1
 
         print(
-            f"\nSending batch "
+            f"\nChecking batch "
             f"{batch_number}/{total_batches} "
             f"({len(batch)} chunks)..."
         )
 
-        # Submit embeddings through the Worker
-        result = index_batch(
-            batch,
-            api_key
-        )
-
-        mutation_id = result.get("result", {}).get("mutationId")
-        print(f"Waiting to verify upsert {mutation_id}")
-
-        # Stable IDs can already exist with older content.
         expected_metadata = {
             chunk["id"]: {
                 "title": chunk["title"],
@@ -618,19 +610,34 @@ def main():
             }
             for chunk in batch
         }
-        wait_for_vectors(
+        indexed_metadata = get_vector_metadata(
             account_id,
             cf_token,
-            list(expected_metadata),
-            expected_metadata
+            list(expected_metadata)
         )
+        # A retry can reuse passages that are already current.
+        pending = [
+            chunk for chunk in batch
+            if indexed_metadata.get(chunk["id"]) != expected_metadata[chunk["id"]]
+        ]
+        if pending:
+            result = index_batch(pending, api_key)
+            mutation_id = result.get("result", {}).get("mutationId")
+            print(f"Waiting to verify upsert {mutation_id} for {len(pending)} chunks")
+            pending_ids = [chunk["id"] for chunk in pending]
+            wait_for_vectors(
+                account_id,
+                cf_token,
+                pending_ids,
+                {vector_id: expected_metadata[vector_id] for vector_id in pending_ids}
+            )
 
         print(
-            f"Indexed {i + len(batch)}"
+            f"Verified {i + len(batch)}"
             f"/{len(all_chunks)} chunks"
         )
 
-    print("\nAll indexing mutations confirmed!")
+    print("\nAll portfolio chunks verified.")
 
 
     # ======================================
