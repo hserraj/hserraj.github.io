@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Hicham Serraj built a portfolio assistant with semantic retrieval, streamed answers, and source citations.">
-  <title>Portfolio RAG Architecture | Hicham Serraj</title>
+  <meta name="description" content="A serverless RAG case study in semantic search, streamed inference, and automated knowledge synchronization.">
+  <title>AI Portfolio Assistant | Hicham Serraj</title>
   <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
@@ -23,18 +23,53 @@
     <a class="back-link" href="../index.html#portfolio-chat-heading">Back to the RAG assistant</a>
     <article>
       <header class="project-intro">
-        <p class="category">Agentic AI &amp; Cloud Engineering</p>
-        <h1>Portfolio RAG Architecture</h1>
-        <p class="lead">I built a Q&amp;A assistant that retrieves relevant passages from my public portfolio and links answers to the pages they came from.</p>
+        <p class="category">GenAI &amp; Cloud Engineering</p>
+        <h1>AI Portfolio Assistant</h1>
+        <p class="lead">A serverless RAG application combining semantic search, real-time LLM inference and automated knowledge synchronization, embedded directly into a personal portfolio website.</p>
       </header>
 
-      <section class="detail-section" aria-labelledby="architecture">
-        <h2 id="architecture">Architecture</h2>
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Solution Architecture &amp; End-to-End Implementation</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>2026</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Python, JavaScript, Cloudflare Workers, Workers AI, BGE-M3, Gemma 4, Vectorize, GitHub Actions</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd><a href="#architecture">Cloudflare architecture</a> · <a href="../index.html#portfolio-chat-heading">Live demo</a></dd>
+        </div>
+      </dl>
+
+      <section class="project-visual" id="architecture" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading">Architecture</h2>
+        <figure class="project-figure technical-figure">
+          <img src="../assets/portfolio-rag-architecture.png" width="2189" height="1053" alt="The portfolio chatbot calls a Cloudflare Worker that uses BGE-M3 for embeddings, Vectorize for retrieval, and Gemma 4 for streaming. A separate GitHub Actions workflow extracts portfolio content and maintains the same index.">
+          <figcaption>Serverless RAG architecture separating real-time inference from automated knowledge ingestion. Cloudflare Workers orchestrate semantic retrieval, prompt augmentation and streamed LLM responses, while GitHub Actions maintains the vector index. <a href="../assets/portfolio-rag-architecture.png">View full size</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section">
+        <h2>The problem</h2>
+        <div class="detail-copy">
+          <p>Build a publicly accessible AI assistant capable of answering technical and professional questions with traceable evidence, automatically maintaining up-to-date knowledge while minimizing infrastructure complexity and operational costs.</p>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>What I built</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Ingest.</strong> A GitHub Actions workflow extracts text from the homepage and project pages, splits it into overlapping passages, and indexes embeddings in Cloudflare Vectorize with the source URLs.</li>
-            <li><strong>Retrieve.</strong> A Cloudflare Worker embeds each question with BGE-M3 and queries Vectorize for the five closest passages.</li>
-            <li><strong>Generate and cite.</strong> The model receives the retrieved passages with numbered references. The browser displays the answer as it streams and links to the portfolio pages it cites.</li>
+            <li><strong>Serverless RAG orchestration.</strong> Cloudflare Workers coordinate multilingual embeddings, cosine similarity search, contextual prompt augmentation and grounded response generation.</li>
+            <li><strong>Automated knowledge lifecycle.</strong> GitHub Actions triggers document extraction, chunking, batched embedding generation and vector index reconciliation, including obsolete vector deletion.</li>
+            <li><strong>Real-time inference.</strong> Server-Sent Events enable progressive response rendering, with source citations and sanitized Markdown output.</li>
+            <li><strong>Resource protection.</strong> Server-side rate limiting, input validation, generation limits and authenticated administration endpoints.</li>
           </ul>
         </div>
       </section>
@@ -43,9 +78,22 @@
         <h2 id="key-decisions">Key decisions</h2>
         <div class="detail-copy">
           <ul>
-            <li><strong>Keep the index in sync.</strong> The workflow assigns stable passage IDs and removes obsolete entries after confirming the latest passages were indexed.</li>
-            <li><strong>Separate chat from indexing.</strong> The public chat endpoint is rate-limited. Index updates go through a separate authenticated endpoint.</li>
-            <li><strong>Make answers traceable.</strong> The prompt asks the model to acknowledge missing evidence. The UI shows source links only for references cited in the answer.</li>
+            <li><strong>Serverless over persistent compute.</strong> Managed inference and on-demand execution eliminate dedicated always-on infrastructure, accepting provider-specific quotas and runtime constraints.</li>
+            <li><strong>RAG over static context injection.</strong> Dynamic retrieval reduces unnecessary prompt context and decouples knowledge updates from application deployments, accepting additional retrieval latency.</li>
+            <li><strong>GitHub as the single source of truth.</strong> Automated ingestion and index reconciliation maintain knowledge consistency without manual synchronization.</li>
+            <li><strong>Deterministic orchestration over autonomous agents.</strong> A predictable retrieval-generation pipeline limits execution complexity, inference consumption and operational overhead.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Results</h2>
+        <div class="detail-copy">
+          <ul>
+            <li><strong>Zero dedicated always-on infrastructure.</strong> Designed to operate entirely within free-tier allowances.</li>
+            <li><strong>Self-maintaining knowledge base.</strong> Portfolio updates trigger automated reindexing and obsolete knowledge removal.</li>
+            <li><strong>Multilingual semantic retrieval.</strong> Shared 1,024-dimensional embeddings support cross-language queries.</li>
+            <li><strong>Interactive, traceable answers.</strong> Streamed responses with references to original project documentation.</li>
           </ul>
         </div>
       </section>
